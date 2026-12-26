@@ -279,10 +279,13 @@ def render(date=None, zh_path=None):
             'translation_status': copy.get('translation_status', 'ai' if copy else 'auto'),
         }
     SITE.mkdir(parents=True, exist_ok=True)
-    (SITE / 'data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    payload = json.dumps(data, ensure_ascii=False, indent=2)
+    (SITE / 'data.json').write_text(payload, encoding='utf-8')
     (SITE / 'styles.css').write_text(STYLES, encoding='utf-8')
     (SITE / 'app.js').write_text(APP_JS, encoding='utf-8')
-    (SITE / 'index.html').write_text(INDEX_HTML.replace('__DATE__', today), encoding='utf-8')
+    # Inline data so file:// works without a local HTTP server (CORS blocks fetch on file://).
+    html = INDEX_HTML.replace('__DATE__', today).replace('__DATA__', payload.replace('</', '<\\/'))
+    (SITE / 'index.html').write_text(html, encoding='utf-8')
     write_json(out / 'render_result.json', dict(date=today, site=str(SITE.resolve()),
                items=len(data['items']), ai_polished=sum(
                    1 for i in data['items'] if i['content_zh']['translation_status'] == 'ai')))
@@ -322,7 +325,42 @@ def _open_in_browser(path):
         return False
 
 
-def _deploy_local(today, project, open_local=True):
+def _serve_local(today, project, open_local=True, port=8765):
+    import http.server
+
+    class _Quiet(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(SITE.resolve()), **kwargs)
+
+        def log_message(self, *args):
+            pass
+
+    for attempt in range(20):
+        try:
+            httpd = http.server.ThreadingHTTPServer(('127.0.0.1', port + attempt), _Quiet)
+            break
+        except OSError:
+            continue
+    else:
+        raise SystemExit('本地端口均被占用：%d-%d' % (port, port + 19))
+    url = 'http://127.0.0.1:%d/index.html' % httpd.server_address[1]
+    result = dict(date=today, target='local', project=project, returncode=0,
+                  url=url, urls=[url], served=True,
+                  opened=bool(open_local and _open_in_browser(url)))
+    write_json(publish_dir(today) / 'deploy_result.json', result)
+    print(json.dumps(result, ensure_ascii=False), flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+    return result
+
+
+def _deploy_local(today, project, open_local=True, serve=False, port=8765):
+    if serve:
+        return _serve_local(today, project, open_local, port)
     path = (SITE / 'index.html').resolve()
     url = path.as_uri()
     result = dict(date=today, target='local', project=project, returncode=0,
@@ -371,13 +409,14 @@ def _deploy_cloudflare(today, project):
     return result
 
 
-def deploy(date=None, project=DEFAULT_PROJECT, target='edgeone', open_local=True):
+def deploy(date=None, project=DEFAULT_PROJECT, target='edgeone', open_local=True,
+           serve=False, port=8765):
     load_env()
     today = date or day_str()
     if not (SITE / 'index.html').exists():
         raise SystemExit('站点未生成，请先运行 render')
     if target == 'local':
-        return _deploy_local(today, project, open_local)
+        return _deploy_local(today, project, open_local, serve, port)
     if target == 'cloudflare':
         return _deploy_cloudflare(today, project)
     if target == 'edgeone':
@@ -402,6 +441,8 @@ def main():
     d.add_argument('--project', default=DEFAULT_PROJECT)
     d.add_argument('--publish-to', choices=PUBLISH_TARGETS, default='edgeone')
     d.add_argument('--no-open', action='store_true', help='local 模式只生成，不自动打开浏览器')
+    d.add_argument('--serve', action='store_true', help='local 模式启动 http://127.0.0.1 本地服务并打开')
+    d.add_argument('--port', type=int, default=8765)
     full = sub.add_parser('daily')
     full.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
     full.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
@@ -425,7 +466,8 @@ def main():
         res = render(args.date, args.zh)
         print(json.dumps({'date': res['date'], 'items': len(res['items'])}, ensure_ascii=False))
     elif args.action == 'deploy':
-        res = deploy(args.date, args.project, args.publish_to, not args.no_open)
+        res = deploy(args.date, args.project, args.publish_to, not args.no_open,
+                     args.serve, args.port)
         print(json.dumps({'target': res['target'], 'project': res['project'],
                           'urls': res['urls']}, ensure_ascii=False))
     else:
@@ -474,6 +516,7 @@ INDEX_HTML = """<!doctype html>
   <section id="grid" class="grid"></section>
   <footer>数据来源：GitHub Trending / Search API / 关注作者 · 评分来自本地 9 维证据模型，非实测结论 · 每日自动更新</footer>
 </main>
+<script id="radar-data" type="application/json">__DATA__</script>
 <script src="app.js"></script>
 </body>
 </html>
@@ -512,7 +555,9 @@ footer{margin:36px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid
 @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:0 14px}}
 """
 
-APP_JS = r"""fetch('data.json').then(r=>r.json()).then(d=>{
+APP_JS = r"""const __inline=document.getElementById('radar-data');
+const __boot=__inline?Promise.resolve(JSON.parse(__inline.textContent)):fetch('data.json').then(r=>r.json());
+__boot.then(d=>{
   const cols=d.columns||[]; let active=cols[0]?.key||'all';
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num=n=>n==null?'—':Number(n).toLocaleString('en-US');
