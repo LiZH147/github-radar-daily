@@ -67,7 +67,11 @@ class Connection(sqlite3.Connection):
 
 
 def connect(root):
+    # Cold start: a fresh clone has no data/ dir and collect() never calls
+    # init(), so create the dir and schema here (SCHEMA is IF NOT EXISTS).
+    (root/'data').mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(root/'data/github_radar.sqlite3', timeout=30, factory=Connection)
+    c.executescript(SCHEMA)
     c.library_enabled = config.load(root)["local_library_enabled"]
     c.row_factory = sqlite3.Row
     c.execute('PRAGMA foreign_keys=ON')
