@@ -24,14 +24,24 @@ python -X utf8 main.py collect --limit-enrich 80 --per-preset 12 --new-days 7 --
 #    字段：title_zh / tagline_zh / summary_zh / highlights_zh / translation_status
 python -X utf8 main.py render
 
-# 4. 渲染静态站点并推送 EdgeOne Pages（需本机已登录 edgeone CLI）
-python -X utf8 main.py deploy --project github-radar-daily
+# 4. 选择发布目标：EdgeOne / Cloudflare / 本地打开（默认 edgeone）
+python -X utf8 main.py deploy --publish-to edgeone --project github-radar-daily
+python -X utf8 main.py deploy --publish-to cloudflare --project github-radar-daily
+python -X utf8 main.py deploy --publish-to local          # 不发布，直接用本地浏览器打开
 
-# 或一次跑完 collect + render + deploy
-python -X utf8 main.py daily
+# 或一次跑完 collect + render + deploy（同样支持 --publish-to）
+python -X utf8 main.py daily --publish-to local
 ```
 
-令牌从项目根目录 `.env` 的 `GITHUB_TOKEN` 读取，也支持环境变量。EdgeOne 使用本机 `edgeone` CLI 登录态；推送前需先执行 `edgeone pages login` 或 `edgeone makers login`。
+令牌从项目根目录 `.env` 的 `GITHUB_TOKEN` 读取，也支持环境变量。
+
+| 发布目标 | 参数 | 凭据与行为 |
+|---|---|---|
+| EdgeOne（默认） | `--publish-to edgeone` | 本机 `edgeone` CLI 登录态，可选 `EDGEONE_API_TOKEN`；部署到 EdgeOne Pages |
+| Cloudflare | `--publish-to cloudflare` | 在 `.env` 设 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，或先运行 `npx wrangler login`；调用 `wrangler pages deploy` |
+| 不发布 / 本地 | `--publish-to local` | 只生成 `site/index.html` 并用默认浏览器打开；加 `--no-open` 仅生成不打开 |
+
+`daily --no-deploy` 等价于 `--publish-to local --no-open`（适合无头定时任务）。
 
 ## 目录
 
@@ -52,7 +62,7 @@ python -X utf8 main.py daily
 
 ## 安全
 
-`.env`、`config.json`、`.edgeone/`、`data/`、`exports/`、`site/` 均已加入 `.gitignore`。不要提交令牌、个人配置或 EdgeOne 登录态。
+`.env`、`config.json`、`.edgeone/`、`data/`、`exports/`、`site/` 均已加入 `.gitignore`。不要提交 `GITHUB_TOKEN`、`EDGEONE_API_TOKEN`、`CLOUDFLARE_API_TOKEN`、个人配置或平台登录态。
 
 ## 致谢
 
