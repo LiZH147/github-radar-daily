@@ -149,3 +149,9 @@ python -X utf8 export_opensource.py --out ../github-radar-open
 ```
 
 单元测试使用临时库与模拟网络。打包时请选择新目录。脚本只复制发布清单中的文件，检查文本、示例配置和文件类型。请核对两张预览图的可见内容，脚本不识别图片中的文字。只分享导出目录。个人配置、数据库、备注及含路径的报表都留在工作目录。
+
+## 致谢
+
+项目参考学习了：[https://github.com/wangge-dev/github-radar](https://github.com/wangge-dev/github-radar)
+
+特别致谢 [https://linux.do](https://linux.do) 社区支持。
