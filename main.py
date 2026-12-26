@@ -348,13 +348,10 @@ def _zh_fallback(item):
     )
 
 
-def render(date=None, zh_path=None):
-    today = date or day_str()
-    out = publish_dir(today)
-    data = read_json(out / 'candidates.json')
-    if data is None:
-        raise SystemExit(f'缺少候选数据：{out / "candidates.json"}，请先运行 collect')
-    zh = read_json(zh_path) if zh_path else read_json(out / 'content_zh.json')
+def _merge_zh(data, zh_path=None):
+    """Attach AI-polished Chinese copy (or deterministic fallback) to every candidate."""
+    day_dir = publish_dir(data['date'])
+    zh = read_json(zh_path) if zh_path else read_json(day_dir / 'content_zh.json')
     if isinstance(zh, list):
         zh = {r['full_name']: r for r in zh if isinstance(r, dict) and r.get('full_name')}
     zh = zh or {}
@@ -368,16 +365,58 @@ def render(date=None, zh_path=None):
             'highlights_zh': copy.get('highlights_zh') or fallback['highlights_zh'],
             'translation_status': copy.get('translation_status', 'ai' if copy else 'auto'),
         }
+    return data
+
+
+def _archive(current):
+    """Collect every published day into site/archive/<date>.json + index.json."""
+    days = {}
+    for p in sorted(PUBLISH.glob('????-??-??/candidates.json')):
+        day = p.parent.name
+        if day == current['date']:
+            days[day] = current
+            continue
+        data = read_json(p)
+        if isinstance(data, dict) and isinstance(data.get('items'), list):
+            days[day] = _merge_zh(data)
+    arch = SITE / 'archive'
+    arch.mkdir(parents=True, exist_ok=True)
+    index = []
+    for day in sorted(days, reverse=True):
+        data = days[day]
+        (arch / f'{day}.json').write_text(
+            json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        index.append(dict(date=day, total=len(data['items']),
+                          columns=[dict(key=c['key'], title=c['title'], count=c['count'])
+                                   for c in data.get('columns', [])]))
+    (arch / 'index.json').write_text(
+        json.dumps(dict(days=index), ensure_ascii=False, indent=2), encoding='utf-8')
+    return days, index
+
+
+def render(date=None, zh_path=None):
+    today = date or day_str()
+    out = publish_dir(today)
+    data = read_json(out / 'candidates.json')
+    if data is None:
+        raise SystemExit(f'缺少候选数据：{out / "candidates.json"}，请先运行 collect')
+    _merge_zh(data, zh_path)
     SITE.mkdir(parents=True, exist_ok=True)
+    days, index = _archive(data)
     payload = json.dumps(data, ensure_ascii=False, indent=2)
     (SITE / 'data.json').write_text(payload, encoding='utf-8')
     (SITE / 'styles.css').write_text(STYLES, encoding='utf-8')
     (SITE / 'app.js').write_text(APP_JS, encoding='utf-8')
-    # Inline data so file:// works without a local HTTP server (CORS blocks fetch on file://).
-    html = INDEX_HTML.replace('__DATE__', today).replace('__DATA__', payload.replace('</', '<\\/'))
+    # Inline latest day + full archive so file:// can switch dates without fetch.
+    inline = json.dumps(dict(dates=[d['date'] for d in index], data=days),
+                        ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    html = (INDEX_HTML.replace('__DATE__', today)
+            .replace('__ARCHIVE__', inline)
+            .replace('__DATA__', payload.replace('</', '<\\/')))
     (SITE / 'index.html').write_text(html, encoding='utf-8')
     write_json(out / 'render_result.json', dict(date=today, site=str(SITE.resolve()),
-               items=len(data['items']), ai_polished=sum(
+               items=len(data['items']), archive_days=[d['date'] for d in index],
+               ai_polished=sum(
                    1 for i in data['items'] if i['content_zh']['translation_status'] == 'ai')))
     return data
 
@@ -601,6 +640,7 @@ INDEX_HTML = """<!doctype html>
 <main class="wrap">
   <nav class="tabs" id="tabs"></nav>
   <div class="toolbar">
+    <select id="daySel" title="选择查看日期" aria-label="选择查看日期"></select>
     <input id="q" type="search" placeholder="搜索项目名、中文简介、核心表达或关键词…">
     <select id="sort">
       <option value="velocity">按日增 Star（默认）</option>
@@ -614,6 +654,7 @@ INDEX_HTML = """<!doctype html>
   <footer>数据来源：GitHub Trending / Search API / 关注作者 · 评分来自本地 9 维证据模型，非实测结论 · 每日自动更新</footer>
 </main>
 <script id="radar-data" type="application/json">__DATA__</script>
+<script id="radar-archive" type="application/json">__ARCHIVE__</script>
 <script src="app.js"></script>
 </body>
 </html>
@@ -634,6 +675,7 @@ h1{margin:8px 0 6px;font-size:34px;letter-spacing:-.02em}.sub{margin:0;color:#cb
 .toolbar{display:flex;gap:10px;margin-bottom:18px}
 #q{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
 #sort{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#daySel{padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -655,20 +697,46 @@ footer{margin:36px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid
 """
 
 APP_JS = r"""const __inline=document.getElementById('radar-data');
+const __archiveEl=document.getElementById('radar-archive');
+let __archive=null;
+try{__archive=__archiveEl?JSON.parse(__archiveEl.textContent):null;}catch(e){}
 const __boot=__inline?Promise.resolve(JSON.parse(__inline.textContent)):fetch('data.json').then(r=>r.json());
-__boot.then(d=>{
-  const cols=d.columns||[]; let active=cols[0]?.key||'all';
+__boot.then(latest=>{
+  const cache={};
+  if(__archive&&__archive.data){for(const k in __archive.data)cache[k]=__archive.data[k];}
+  cache[latest.date]=cache[latest.date]||latest;
+  let dates=(__archive&&__archive.dates&&__archive.dates.length)?__archive.dates.slice():Object.keys(cache).sort().reverse();
+  if(!dates.includes(latest.date))dates.unshift(latest.date);
+  let d=latest, active='all';
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num=n=>n==null?'—':Number(n).toLocaleString('en-US');
-  document.getElementById('dateText').textContent='日期 '+d.date;
-  document.getElementById('countText').textContent='今日 '+d.items.length+' 个新星 · 按日增 Star 排序';
-  const okRuns=(d.runs||[]).filter(r=>r.status==='success').length;
-  document.getElementById('scanText').textContent='扫描 '+okRuns+'/'+(d.runs||[]).length+' 栏目完成';
-  const tabs=document.getElementById('tabs');
-  tabs.innerHTML=cols.map(c=>`<button class="tab" data-key="${esc(c.key)}">${esc(c.title)} <small>(${c.count})</small></button>`).join('');
+  const tabs=document.getElementById('tabs'), q=document.getElementById('q'),
+        sort=document.getElementById('sort'), daySel=document.getElementById('daySel');
   tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;active=b.dataset.key;draw();});
-  const q=document.getElementById('q'), sort=document.getElementById('sort');
   q.addEventListener('input',draw); sort.addEventListener('change',draw);
+  if(daySel){
+    daySel.innerHTML=dates.map(x=>`<option value="${esc(x)}">${esc(x)}${x===dates[0]?'（最新）':''}</option>`).join('');
+    daySel.addEventListener('change',()=>loadDay(daySel.value,true));
+  }
+  function loadDay(date,push){
+    if(cache[date]){apply(cache[date],push);return;}
+    fetch('archive/'+encodeURIComponent(date)+'.json').then(r=>r.json())
+      .then(j=>{cache[date]=j;apply(j,push);}).catch(()=>{});
+  }
+  function apply(dayData,push){
+    d=dayData;
+    const cols=d.columns||[];
+    active=cols[0]?.key||'all';
+    document.title='GitHub 开源雷达 · '+d.date;
+    document.getElementById('dateText').textContent='日期 '+d.date;
+    document.getElementById('countText').textContent='当日 '+d.items.length+' 个新星 · 按日增 Star 排序';
+    const okRuns=(d.runs||[]).filter(r=>r.status==='success').length;
+    document.getElementById('scanText').textContent='扫描 '+okRuns+'/'+(d.runs||[]).length+' 栏目完成';
+    tabs.innerHTML=cols.map(c=>`<button class="tab" data-key="${esc(c.key)}">${esc(c.title)} <small>(${c.count})</small></button>`).join('');
+    if(daySel)daySel.value=d.date;
+    if(push){try{history.replaceState(null,'','?date='+encodeURIComponent(d.date));}catch(e){}}
+    draw();
+  }
   function draw(){
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.key===active));
     const kw=q.value.trim().toLowerCase();
@@ -701,7 +769,9 @@ __boot.then(d=>{
         <span>${esc(r.source_summary||'')}</span></div></article>`;
     }).join('')||'<p>该栏目暂无符合条件的仓库。</p>';
   }
-  draw();
+  const want=new URLSearchParams(location.search).get('date');
+  if(want&&want!==latest.date&&dates.includes(want))loadDay(want,false);
+  else apply(latest,false);
 });
 """
 
