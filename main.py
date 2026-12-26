@@ -86,6 +86,40 @@ def read_json(path, default=None):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
+def _published_streak(name, today=None):
+    """Consecutive past days this repo already appeared on the published list."""
+    today = date.fromisoformat(today or db.day())
+    streak = 0
+    while True:
+        d = (today - timedelta(days=streak + 1)).isoformat()
+        data = read_json(PUBLISH / d / 'candidates.json')
+        if not data or not any(x.get('full_name') == name for x in data.get('items', [])):
+            break
+        streak += 1
+        if streak >= 14:
+            break
+    return streak
+
+
+def _velocity(row):
+    """Trust real daily snapshot gains; fall back to average since creation only on cold start."""
+    gain = max(row.get('stars_1d') or 0, row.get('snap_delta') or 0)
+    if gain > 0:
+        return round(gain, 1)
+    age = _age_days(row.get('created_at')) or 1
+    return round((row.get('stars_total') or 0) / max(1, age), 1)
+
+
+def _pick_rank(row, core_terms, decay=0.75):
+    """Growth-first ranking with a soft penalty for consecutive days on the list."""
+    text = ' '.join([row.get('description') or '', row.get('topics_json') or ''])
+    velocity = _velocity(row)
+    streak = row.get('streak_days') or 0
+    adjusted = velocity * max(0.3, decay ** streak)
+    return (round(adjusted, 2), scorer.hits(text, core_terms), velocity,
+            row.get('stars_total') or 0, -(_age_days(row.get('created_at')) or 999))
+
+
 def _age_days(created_at, today=None):
     if not created_at:
         return None
@@ -100,14 +134,17 @@ def _fresh(row, today):
     age = _age_days(row.get('created_at'), today)
     if age is not None:
         reasons.append('今日新建' if age <= 0 else f'{age} 天前新建')
-    if str(row.get('first_seen_at') or '')[:10] == today:
-        reasons.append('新入库')
+    gain = row.get('stars_velocity') or row.get('stars_1d') or 0
+    if gain > 0:
+        reasons.append(f'今日 +{gain} Star')
     if str(row.get('pushed_at') or '')[:10] == today:
         reasons.append('今日提交')
     if str(row.get('latest_release_at') or '')[:10] == today:
         reasons.append('新版本')
     if row.get('trending_rank'):
         reasons.append('GitHub 榜位 #%s' % row['trending_rank'])
+    if row.get('streak_days'):
+        reasons.append(f'连续上榜 {row["streak_days"]} 天')
     return reasons
 
 
@@ -124,6 +161,8 @@ def _compact(row, columns, today):
     item['primary_category'] = row.get('primary_category')
     item['columns'] = list(columns)
     item['age_days'] = _age_days(row.get('created_at'), today)
+    item['stars_velocity'] = _velocity(row)
+    item['streak_days'] = row.get('streak_days') or 0
     item['fresh_reasons'] = _fresh(row, today)
     item['readme_excerpt'] = (row.get('readme_excerpt') or '')[:600]
     return item
@@ -178,30 +217,30 @@ def _pick_column(rows, preset_key, per_preset, min_score, used=None,
     core_terms = [t for g, gg in groups.items() if g in core for t in gg['keywords']]
     all_terms = [t for gg in groups.values() for t in gg['keywords']]
 
-    def eligible(r):
+    def eligible(r, age_limit):
         age = _age_days(r.get('created_at'))
-        if r['full_name'] in used or age is None or not (0 <= age <= new_days):
+        if r['full_name'] in used or age is None or not (0 <= age <= age_limit):
             return False
         if (r.get('stars_total') or 0) < min_stars or _is_spam(r):
             return False
         return bool((r.get('description') or '').strip() or (r.get('topics_json') or '').strip())
 
-    def rank(r):
-        text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
-        return (scorer.hits(text, core_terms), r.get('stars_total') or 0,
-                r['primary_category'] in core, r['score_total'],
-                -(_age_days(r.get('created_at')) or 999))
-
+    # Only widen the creation window when the strict one cannot fill the column;
+    # the >= min_stars floor and anti-spam filter never relax.
     found = []
-    seen = set(used)
-    for r in rows:
-        if r['full_name'] in seen or not eligible(r):
-            continue
-        text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
-        if r['primary_category'] in names or scorer.hits(text, all_terms):
-            found.append(r)
-            seen.add(r['full_name'])
-    return sorted(found, key=rank, reverse=True)[:per_preset]
+    for age_limit in dict.fromkeys((new_days, min(new_days * 2, 30))):
+        found = []
+        seen = set(used)
+        for r in rows:
+            if r['full_name'] in seen or not eligible(r, age_limit):
+                continue
+            text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
+            if r['primary_category'] in names or scorer.hits(text, all_terms):
+                found.append(r)
+                seen.add(r['full_name'])
+        if len(found) >= per_preset:
+            break
+    return sorted(found, key=lambda r: _pick_rank(r, core_terms), reverse=True)[:per_preset]
 
 
 def scan_newstars(new_days=DEFAULT_NEW_DAYS, min_stars=DEFAULT_MIN_STARS, cfg=None):
@@ -216,7 +255,7 @@ def scan_newstars(new_days=DEFAULT_NEW_DAYS, min_stars=DEFAULT_MIN_STARS, cfg=No
         terms = [t for g, gg in groups.items() if g in core for t in gg['keywords']]
         for p in gh.search_newstars(terms, created_after, min_stars, limit=100):
             patches[p['full_name']] = p
-    for p in gh.search_newstars([], created_after, min_stars, limit=100, pages=2):
+    for p in gh.search_newstars([], created_after, min_stars, limit=100, pages=6):
         patches[p['full_name']] = p
     with db.session(ROOT, True) as c:
         for name, patch in patches.items():
@@ -241,8 +280,19 @@ def collect(limit_enrich=DEFAULT_LIMIT_ENRICH, per_preset=DEFAULT_PER_PRESET,
         rows = queries.select(c, 'ranked', limit=-1, export=True)['items']
         extra = {r['full_name']: r for r in db.rows(
             c, 'SELECT full_name, created_at, forks, open_issues, size, homepage FROM repos')}
+        snaps = {}
+        for s in db.rows(c, 'SELECT repo_full_name, snap_date, stars_total FROM daily_snapshots '
+                            'ORDER BY snap_date DESC'):
+            snaps.setdefault(s['repo_full_name'], []).append(s)
     for r in rows:
         r.update(extra.get(r['full_name']) or {})
+        history = snaps.get(r['full_name']) or []
+        if len(history) >= 2:
+            span = max(1, (date.fromisoformat(history[0]['snap_date'])
+                           - date.fromisoformat(history[1]['snap_date'])).days)
+            r['snap_delta'] = max(0, (history[0]['stars_total'] or 0)
+                                  - (history[1]['stars_total'] or 0)) / span
+        r['streak_days'] = _published_streak(r['full_name'], today)
     for key, title, desc in COLUMNS:
         picked = _pick_column(rows, key, per_preset, min_score, used, new_days, min_stars)
         used.update(r['full_name'] for r in picked)
@@ -544,7 +594,7 @@ INDEX_HTML = """<!doctype html>
   <div class="wrap">
     <div class="eyebrow">OPEN SOURCE RADAR · DAILY</div>
     <h1>GitHub 开源项目雷达</h1>
-    <p class="sub">四大栏目每日调研 · 只收录近 7 天新建且 ≥90 Star 的冒头新星 · 中文翻译、核心表达与简介分析</p>
+    <p class="sub">四大栏目每日调研 · 只收录近 7 天新建且 ≥90 Star 的冒头新星 · 按日增 Star 排序防霸榜 · 中文翻译、核心表达与简介分析</p>
     <div class="meta"><span id="dateText">__DATE__</span><span id="countText"></span><span id="scanText"></span></div>
   </div>
 </header>
@@ -553,6 +603,7 @@ INDEX_HTML = """<!doctype html>
   <div class="toolbar">
     <input id="q" type="search" placeholder="搜索项目名、中文简介、核心表达或关键词…">
     <select id="sort">
+      <option value="velocity">按日增 Star（默认）</option>
       <option value="created">按最新创建</option>
       <option value="score">按综合分</option>
       <option value="stars_1d">按今日 Star 增长</option>
@@ -610,7 +661,7 @@ __boot.then(d=>{
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num=n=>n==null?'—':Number(n).toLocaleString('en-US');
   document.getElementById('dateText').textContent='日期 '+d.date;
-  document.getElementById('countText').textContent='收录 '+d.items.length+' 个项目';
+  document.getElementById('countText').textContent='今日 '+d.items.length+' 个新星 · 按日增 Star 排序';
   const okRuns=(d.runs||[]).filter(r=>r.status==='success').length;
   document.getElementById('scanText').textContent='扫描 '+okRuns+'/'+(d.runs||[]).length+' 栏目完成';
   const tabs=document.getElementById('tabs');
@@ -624,7 +675,7 @@ __boot.then(d=>{
     const colTitle=(d.columns.find(c=>c.key===active)||{}).title;
     let rows=d.items.filter(r=>!colTitle||(r.columns||[]).includes(colTitle));
     if(kw)rows=rows.filter(r=>[r.full_name,r.description,r.content_zh.title_zh,r.content_zh.tagline_zh,r.content_zh.summary_zh,r.primary_category].join(' ').toLowerCase().includes(kw));
-    rows.sort((a,b)=>sort.value==='created'?String(b.created_at||'').localeCompare(String(a.created_at||'')):sort.value==='stars_1d'?(b.stars_1d||0)-(a.stars_1d||0):sort.value==='stars_total'?(b.stars_total||0)-(a.stars_total||0):b.score_total-a.score_total);
+    rows.sort((a,b)=>sort.value==='created'?String(b.created_at||'').localeCompare(String(a.created_at||'')):sort.value==='stars_1d'?(b.stars_1d||0)-(a.stars_1d||0):sort.value==='stars_total'?(b.stars_total||0)-(a.stars_total||0):sort.value==='velocity'?(b.stars_velocity||0)-(a.stars_velocity||0):b.score_total-a.score_total);
     document.getElementById('grid').innerHTML=rows.map(r=>{
       const c=r.content_zh||{};
       const chips=[`<span class="chip">${esc(r.score_total)} 分 · ${esc(r.deploy_label)}</span>`,
