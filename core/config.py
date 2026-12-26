@@ -39,9 +39,9 @@ PRESETS = {
         }),
     'ecommerce': preset('电商与跨境运营', '跟踪商品分析、图片处理、订单报表和自动化采集工具。',
         'Shopify medusajs saleor WooCommerce larksuite microsoft', {
-            '电商跨境': group('S', 'ecommerce|amazon|shopify|sku|competitor monitoring|review analysis|电商|选品|主图'),
+            '电商跨境': group('S', 'ecommerce|e-commerce|amazon|shopify|sku|competitor monitoring|review analysis|电商|选品|主图|跨境|带货|独立站|商品|订单|tiktok shop|woocommerce|dropshipping|shopee|etsy|ebay|aliexpress|淘宝|拼多多|storefront'),
             '数据分析与办公自动化': OFFICE, '浏览器自动化与网页采集': BROWSER,
-            '自媒体与知识库': KNOWLEDGE, 'AI作图与电商视觉': VISUAL,
+            '自媒体与知识库': KNOWLEDGE, 'AI作图与电商视觉': group('S', 'product photography|background removal|主图|商品图'),
             'AI视频与内容素材': VIDEO, '智能助手与工具': AGENT | {'priority':'A'},
             '本地部署与成本优化': LOCAL | {'priority':'B'}
         }),

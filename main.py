@@ -235,7 +235,7 @@ def _pick_column(rows, preset_key, per_preset, min_score, used=None,
             if r['full_name'] in seen or not eligible(r, age_limit):
                 continue
             text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
-            if r['primary_category'] in names or scorer.hits(text, all_terms):
+            if r['primary_category'] in core or scorer.hits(text, core_terms):
                 found.append(r)
                 seen.add(r['full_name'])
         if len(found) >= per_preset:
