@@ -1,0 +1,12 @@
+__pycache__/
+config.json
+.env
+.edgeone/
+site/
+tmp*/
+data/
+exports/
+verification/
+*.pyc
+*.log
+*.sqlite3*
