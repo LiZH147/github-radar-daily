@@ -5,8 +5,8 @@
 用法：
   python -X utf8 daily_publish.py collect [--limit-enrich 80] [--per-preset 12] [--new-days 7]
   python -X utf8 daily_publish.py render [--date YYYY-MM-DD] [--zh path/to/content_zh.json]
-  python -X utf8 daily_publish.py deploy [--date YYYY-MM-DD] [--project github-radar-daily]
-  python -X utf8 daily_publish.py daily [--limit-enrich 80] [--per-preset 12] [--no-deploy]
+  python -X utf8 main.py deploy [--date YYYY-MM-DD] [--project github-radar-daily] [--publish-to edgeone|cloudflare|local]
+  python -X utf8 main.py daily [--limit-enrich 80] [--per-preset 12] [--publish-to edgeone|cloudflare|local]
 """
 import argparse
 import json
@@ -39,6 +39,7 @@ DEFAULT_PER_PRESET = 12
 DEFAULT_MIN_SCORE = 35
 DEFAULT_NEW_DAYS = 7
 DEFAULT_PROJECT = 'github-radar-daily'
+PUBLISH_TARGETS = ('edgeone', 'cloudflare', 'local')
 # Core categories per preset = the S/A tracks that define that column's purpose.
 CORE_CATEGORIES = {
     'ai_general': {'数据分析与办公自动化', '智能助手与工具', '图像与设计', '搜索与研究'},
@@ -298,11 +299,39 @@ def _edgeone_bin():
     raise SystemExit('未找到 edgeone CLI')
 
 
-def deploy(date=None, project=DEFAULT_PROJECT):
-    load_env()
-    today = date or day_str()
-    if not (SITE / 'index.html').exists():
-        raise SystemExit('站点未生成，请先运行 render')
+def _cloudflare_cmd():
+    found = shutil.which('wrangler')
+    if found:
+        return [found]
+    npx = shutil.which('npx')
+    if npx:
+        return [npx, '--yes', 'wrangler']
+    raise SystemExit('未找到 wrangler 或 npx；请安装 Node.js，或运行 npx wrangler login')
+
+
+def _open_in_browser(path):
+    try:
+        if sys.platform == 'win32':
+            os.startfile(str(path))
+        elif sys.platform == 'darwin':
+            subprocess.Popen(['open', str(path)])
+        else:
+            subprocess.Popen(['xdg-open', str(path)])
+        return True
+    except Exception:
+        return False
+
+
+def _deploy_local(today, project, open_local=True):
+    path = (SITE / 'index.html').resolve()
+    url = path.as_uri()
+    result = dict(date=today, target='local', project=project, returncode=0,
+                  url=url, urls=[url], opened=bool(open_local and _open_in_browser(path)))
+    write_json(publish_dir(today) / 'deploy_result.json', result)
+    return result
+
+
+def _deploy_edgeone(today, project):
     cmd = [_edgeone_bin(), 'pages', 'deploy', str(SITE.resolve()), '-n', project, '-e', 'production']
     token = os.getenv('EDGEONE_API_TOKEN', '').strip()
     if token:
@@ -310,16 +339,54 @@ def deploy(date=None, project=DEFAULT_PROJECT):
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
     output = (proc.stdout or '') + '\n' + (proc.stderr or '')
     urls = list(dict.fromkeys(URL_RE.findall(output)))
-    result = dict(date=today, project=project, returncode=proc.returncode,
-                  urls=urls, output=output[-3000:].replace(token, '[已隐藏]') if token else output[-3000:])
+    result = dict(date=today, target='edgeone', project=project, returncode=proc.returncode,
+                  urls=urls, url=urls[0] if urls else '',
+                  output=output[-3000:].replace(token, '[已隐藏]') if token else output[-3000:])
     write_json(publish_dir(today) / 'deploy_result.json', result)
     if proc.returncode != 0:
         raise SystemExit('EdgeOne 部署失败：\n' + result['output'])
     return result
 
 
+def _deploy_cloudflare(today, project):
+    token = os.getenv('CLOUDFLARE_API_TOKEN', '').strip()
+    account = os.getenv('CLOUDFLARE_ACCOUNT_ID', '').strip()
+    if not token and not account:
+        raise SystemExit('未检测到 Cloudflare 凭据：请在 .env 设置 CLOUDFLARE_API_TOKEN 与 '
+                         'CLOUDFLARE_ACCOUNT_ID，或先运行 npx wrangler login')
+    cmd = _cloudflare_cmd() + ['pages', 'deploy', str(SITE.resolve()),
+                               '--project-name', project, '--branch', 'main']
+    env = os.environ.copy()
+    env['CI'] = '1'
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
+                          errors='replace', env=env)
+    output = (proc.stdout or '') + '\n' + (proc.stderr or '')
+    urls = list(dict.fromkeys(URL_RE.findall(output)))
+    result = dict(date=today, target='cloudflare', project=project, returncode=proc.returncode,
+                  urls=urls, url=urls[0] if urls else '',
+                  output=output[-3000:].replace(token, '[已隐藏]') if token else output[-3000:])
+    write_json(publish_dir(today) / 'deploy_result.json', result)
+    if proc.returncode != 0:
+        raise SystemExit('Cloudflare 部署失败：\n' + result['output'])
+    return result
+
+
+def deploy(date=None, project=DEFAULT_PROJECT, target='edgeone', open_local=True):
+    load_env()
+    today = date or day_str()
+    if not (SITE / 'index.html').exists():
+        raise SystemExit('站点未生成，请先运行 render')
+    if target == 'local':
+        return _deploy_local(today, project, open_local)
+    if target == 'cloudflare':
+        return _deploy_cloudflare(today, project)
+    if target == 'edgeone':
+        return _deploy_edgeone(today, project)
+    raise SystemExit('未知发布目标：%s（可选 edgeone / cloudflare / local）' % target)
+
+
 def main():
-    p = argparse.ArgumentParser(description='开源雷达每日四栏目调研与 EdgeOne 发布')
+    p = argparse.ArgumentParser(description='开源雷达每日四栏目调研与发布（EdgeOne / Cloudflare / 本地）')
     sub = p.add_subparsers(dest='action', required=True)
     c = sub.add_parser('collect')
     c.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
@@ -333,13 +400,17 @@ def main():
     d = sub.add_parser('deploy')
     d.add_argument('--date', default=None)
     d.add_argument('--project', default=DEFAULT_PROJECT)
+    d.add_argument('--publish-to', choices=PUBLISH_TARGETS, default='edgeone')
+    d.add_argument('--no-open', action='store_true', help='local 模式只生成，不自动打开浏览器')
     full = sub.add_parser('daily')
     full.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
     full.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
     full.add_argument('--min-score', type=int, default=DEFAULT_MIN_SCORE)
     full.add_argument('--new-days', type=int, default=DEFAULT_NEW_DAYS)
     full.add_argument('--no-scan', action='store_true')
-    full.add_argument('--no-deploy', action='store_true')
+    full.add_argument('--no-deploy', action='store_true', help='等价于 --publish-to local --no-open')
+    full.add_argument('--publish-to', choices=PUBLISH_TARGETS, default='edgeone')
+    full.add_argument('--no-open', action='store_true')
     full.add_argument('--zh', default=None)
     full.add_argument('--project', default=DEFAULT_PROJECT)
     args = p.parse_args()
@@ -354,9 +425,12 @@ def main():
         res = render(args.date, args.zh)
         print(json.dumps({'date': res['date'], 'items': len(res['items'])}, ensure_ascii=False))
     elif args.action == 'deploy':
-        res = deploy(args.date, args.project)
-        print(json.dumps({'project': res['project'], 'urls': res['urls']}, ensure_ascii=False))
+        res = deploy(args.date, args.project, args.publish_to, not args.no_open)
+        print(json.dumps({'target': res['target'], 'project': res['project'],
+                          'urls': res['urls']}, ensure_ascii=False))
     else:
+        target = 'local' if args.no_deploy else args.publish_to
+        open_local = not (args.no_deploy or args.no_open)
         res = collect(args.limit_enrich, args.per_preset, args.min_score,
                       args.no_scan, args.new_days)
         render(res['date'], args.zh)
@@ -364,9 +438,9 @@ def main():
                           'new_days': args.new_days,
                           'per_column': {c['key']: c['count'] for c in res['columns']}},
                          ensure_ascii=False))
-        if not args.no_deploy:
-            dep = deploy(res['date'], args.project)
-            print(json.dumps({'deploy_urls': dep['urls']}, ensure_ascii=False))
+        dep = deploy(res['date'], args.project, target, open_local)
+        print(json.dumps({'publish_to': target, 'deploy_urls': dep['urls']},
+                         ensure_ascii=False))
 
 
 INDEX_HTML = """<!doctype html>
