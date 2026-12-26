@@ -2,7 +2,7 @@
 
 独立项目：**每天定时调研「刚刚冒出来的新项目」，补齐中文译名、核心表达与简介分析，生成静态站点并推送 EdgeOne Pages。**
 
-只收录 `created_at` 在最近 N 天（默认 7 天）内新建的 GitHub 仓库，不收老牌成熟项目。四大栏目固定为：
+只收录**近 7 天内新建且 ≥90 Star** 的「冒头新星」，不收 0 Star 空壳、老牌成熟项目与批量刷星仿冒仓库。通过 GitHub Search 的 `created:>... stars:>=90` 直接捞取真实有热度的项目，并用 fork / issue / 仓库体积 / 模板化描述等硬信号过滤刷星网络。四大栏目固定为：
 
 1. 全能 AI 与效率工具
 2. 电商与跨境运营
@@ -11,19 +11,14 @@
 
 依赖已全部整合到 `core/`，本仓库可独立运行，无需外部项目。
 
-<img width="1785" height="1251" alt="image" src="https://github.com/user-attachments/assets/158149c4-f053-405c-b92c-f996092f00fe" />
-
-
 ## 快速开始
-
-直接告诉你的 agent (codex/workbuddy等) :  定时任务安装 https://github.com/liangdabiao/github-radar-daily
 
 ```shell
 # 1. 准备 GitHub 令牌（只用于提高 API 配额，切勿提交）
 gh auth token > .env   # 或写 .env 内容：GITHUB_TOKEN=你的令牌
 
-# 2. 四栏目扫描 + 候选汇总 -> exports/publish/<日期>/candidates.json
-python -X utf8 main.py collect --limit-enrich 80 --per-preset 12 --new-days 7 --min-score 35
+# 2. 新星搜索 + 反刷星筛选 + 候选汇总 -> exports/publish/<日期>/candidates.json
+python -X utf8 main.py collect --per-preset 12 --new-days 7 --min-stars 90
 
 # 3. 为 candidates.json 中每个项目写中文文案 content_zh.json
 #    字段：title_zh / tagline_zh / summary_zh / highlights_zh / translation_status
@@ -60,11 +55,14 @@ python -X utf8 main.py daily --publish-to local
 
 ## 筛选口径
 
-- `created_at` 在 `--new-days` 天内，`--min-score` 控制最低分，默认 35。
-- 排序按综合分扣除创建天数惩罚，优先最新冒出的项目。
-- 四栏目各取 `--per-preset` 个、跨栏目去重；各栏目核心赛道优先。
+- **硬门槛**：`created_at` 在 `--new-days`（默认 7）天内，且 `stars_total >= --min-stars`（默认 90）。0 Star 一律不收。
+- **反刷星**：剔除 0 fork + 0 issue + 小体积模板仓库、`.github.io` 自动落地页、批量 SEO 描述与仿冒知名产品名的仓库。
+- 排序按 Star 数与栏目核心关键词命中优先，四栏目各取 `--per-preset` 个、跨栏目去重。
 - 中文文案须覆盖全部上线项目，包含中文译名、一句话核心表达、2–3 句简介分析、亮点与来源依据；无证据写「待核对」。
 
+## 安全
+
+`.env`、`config.json`、`.edgeone/`、`data/`、`exports/`、`site/` 均已加入 `.gitignore`。不要提交 `GITHUB_TOKEN`、`EDGEONE_API_TOKEN`、`CLOUDFLARE_API_TOKEN`、个人配置或平台登录态。
 
 ## 致谢
 
