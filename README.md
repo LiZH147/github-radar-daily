@@ -22,6 +22,7 @@ python -X utf8 main.py collect --per-preset 12 --new-days 7 --min-stars 90
 
 # 3. 为 candidates.json 中每个项目写中文文案 content_zh.json
 #    字段：title_zh / tagline_zh / summary_zh / highlights_zh / translation_status
+#    render 会把 exports/publish/ 下所有历史日期一并打包成可按日期查看的归档站点
 python -X utf8 main.py render
 
 # 4. 选择发布目标：EdgeOne / Cloudflare / 本地打开（默认 edgeone）
@@ -43,6 +44,15 @@ python -X utf8 main.py daily --publish-to local
 
 `render` 会把 `data.json` 内联进 `index.html`，所以 `file://` 直接双击打开也能完整显示四栏目卡片（浏览器在 `file://` 下会拦截 `fetch('data.json')`）。`daily --no-deploy` 等价于 `--publish-to local --no-open`（适合无头定时任务）。
 
+## 按日期查看历史
+
+`render` 自动扫描 `exports/publish/*/candidates.json` 生成归档：
+
+- `site/archive/index.json`：可用日期列表（日期、项目数、四栏目数量）
+- `site/archive/<日期>.json`：当天完整条目 + 中文文案
+- 页面工具栏左侧的日期下拉框可切换任意已发布日；URL 加 `?date=YYYY-MM-DD` 可直接分享/打开指定日期
+- 所有日期同时内联进 `index.html`，本地 `file://` 离线也能切换日期；每次部署整目录覆盖，历史归档随站点一起发布，无需额外维护
+
 ## 目录
 
 | 路径 | 说明 |
@@ -51,7 +61,7 @@ python -X utf8 main.py daily --publish-to local
 | `core/` | 整合的扫描与评分内核：预设赛道、GitHub 抓取、Star 快照、9 维评分、筛选与导出 |
 | `config.json` | 运行时生成，含用户自定义配置（不提交） |
 | `exports/publish/<日期>/` | 候选清单、中文文案、部署记录（不提交） |
-| `site/` | 生成的静态站点（不提交） |
+| `site/` | 生成的静态站点（含 `archive/` 历史日期归档，不提交） |
 
 ## 筛选口径
 
