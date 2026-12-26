@@ -572,7 +572,7 @@ STYLES = """:root{--bg:#f6f8fb;--card:#fff;--ink:#111827;--muted:#5b6472;--line:
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:1220px;margin:0 auto;padding:0 24px}
 .hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:44px 0 38px}
-.gh-badge{position:fixed;top:16px;right:20px;z-index:100;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(15,23,42,.2)}
+.gh-badge{position:fixed;top:16px;right:max(24px,calc((100% - 1220px)/2 + 24px));z-index:100;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(15,23,42,.2)}
 .gh-badge:hover{background:rgba(15,23,42,.92);border-color:#93c5fd;color:#bfdbfe}
 .eyebrow{font-size:12px;letter-spacing:.18em;color:#93c5fd;font-weight:700}
 h1{margin:8px 0 6px;font-size:34px;letter-spacing:-.02em}.sub{margin:0;color:#cbd5e1}
