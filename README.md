@@ -39,9 +39,9 @@ python -X utf8 main.py daily --publish-to local
 |---|---|---|
 | EdgeOne（默认） | `--publish-to edgeone` | 本机 `edgeone` CLI 登录态，可选 `EDGEONE_API_TOKEN`；部署到 EdgeOne Pages |
 | Cloudflare | `--publish-to cloudflare` | 在 `.env` 设 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，或先运行 `npx wrangler login`；调用 `wrangler pages deploy` |
-| 不发布 / 本地 | `--publish-to local` | 只生成 `site/index.html` 并用默认浏览器打开；加 `--no-open` 仅生成不打开 |
+| 不发布 / 本地 | `--publish-to local` | 只生成 `site/index.html` 并用默认浏览器打开；加 `--serve` 启动 `http://127.0.0.1` 本地服务；`--no-open` 仅生成不打开 |
 
-`daily --no-deploy` 等价于 `--publish-to local --no-open`（适合无头定时任务）。
+`render` 会把 `data.json` 内联进 `index.html`，所以 `file://` 直接双击打开也能完整显示四栏目卡片（浏览器在 `file://` 下会拦截 `fetch('data.json')`）。`daily --no-deploy` 等价于 `--publish-to local --no-open`（适合无头定时任务）。
 
 ## 目录
 
