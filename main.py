@@ -1,0 +1,492 @@
+"""每日四栏目调研、中文内容合成与 EdgeOne 发布编排。
+
+完全复用本项目的核心逻辑：config.PRESETS、Radar/scan、db、queries、scorer、exporter。
+默认只选刚刚冒出来的新项目：created_at 在近 7 天内（可用 --new-days 调整）。
+用法：
+  python -X utf8 daily_publish.py collect [--limit-enrich 80] [--per-preset 12] [--new-days 7]
+  python -X utf8 daily_publish.py render [--date YYYY-MM-DD] [--zh path/to/content_zh.json]
+  python -X utf8 daily_publish.py deploy [--date YYYY-MM-DD] [--project github-radar-daily]
+  python -X utf8 daily_publish.py daily [--limit-enrich 80] [--per-preset 12] [--no-deploy]
+"""
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from datetime import date
+
+from core import config
+from core import db
+from core import exporter
+from core import queries
+from core.radar import Radar
+from core import scorer
+
+ROOT = Path(__file__).resolve().parent
+PUBLISH = ROOT / 'exports' / 'publish'
+SITE = ROOT / 'site'
+COLUMNS = (
+    ('ai_general', '全能 AI 与效率工具', '文档、表格、智能助手与自动化'),
+    ('ecommerce', '电商与跨境运营', '选品、商品视觉、评论分析与订单报表'),
+    ('creator', '自媒体与知识库', '订阅、写作排版、字幕与知识检索'),
+    ('developer', '开发者与 Agent 生态', '编程助手、工具协议、测试与本地推理'),
+)
+DEFAULT_LIMIT_ENRICH = 80
+DEFAULT_PER_PRESET = 12
+DEFAULT_MIN_SCORE = 35
+DEFAULT_NEW_DAYS = 7
+DEFAULT_PROJECT = 'github-radar-daily'
+# Core categories per preset = the S/A tracks that define that column's purpose.
+CORE_CATEGORIES = {
+    'ai_general': {'数据分析与办公自动化', '智能助手与工具', '图像与设计', '搜索与研究'},
+    'ecommerce': {'电商跨境', 'AI作图与电商视觉'},
+    'creator': {'自媒体与知识库', 'AI视频与内容素材', '写作与排版'},
+    'developer': {'开发与测试', '智能助手与工具', '本地部署与成本优化', '搜索与研究'},
+}
+URL_RE = re.compile(r'https://[A-Za-z0-9.-]+\.(?:edgeone\.(?:app|cool|run|pages\.dev)|pages\.dev)(?:[^\s"\'<>)]*)?')
+
+
+def load_env():
+    """Load project .env into os.environ without overriding existing values."""
+    path = ROOT / '.env'
+    if not path.exists():
+        return
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def day_str():
+    return db.day()
+
+
+def publish_dir(date):
+    return PUBLISH / date
+
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(config.dumps(obj), encoding='utf-8')
+
+
+def read_json(path, default=None):
+    if not Path(path).exists():
+        return default
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def _age_days(created_at, today=None):
+    if not created_at:
+        return None
+    try:
+        return (date.fromisoformat(str(created_at)[:10]) - date.fromisoformat(today or db.day())).days * -1
+    except ValueError:
+        return None
+
+
+def _fresh(row, today):
+    reasons = []
+    age = _age_days(row.get('created_at'), today)
+    if age is not None:
+        reasons.append('今日新建' if age <= 0 else f'{age} 天前新建')
+    if str(row.get('first_seen_at') or '')[:10] == today:
+        reasons.append('新入库')
+    if str(row.get('pushed_at') or '')[:10] == today:
+        reasons.append('今日提交')
+    if str(row.get('latest_release_at') or '')[:10] == today:
+        reasons.append('新版本')
+    if row.get('trending_rank'):
+        reasons.append('GitHub 榜位 #%s' % row['trending_rank'])
+    return reasons
+
+
+def _compact(row, columns, today):
+    keys = ('full_name', 'display_name', 'html_url', 'description', 'language',
+            'created_at', 'stars_total', 'stars_1d', 'stars_7d', 'license_spdx', 'score_total',
+            'deploy_tier', 'deploy_reason', 'one_liner_zh', 'target_audience',
+            'input_output', 'caveats', 'test_material_hint', 'latest_release_tag',
+            'pushed_at', 'latest_release_at', 'source_summary', 'reasons',
+            'tracks', 'breakdown', 'readme_excerpt', 'status')
+    item = {k: row.get(k) for k in keys}
+    item['deploy_label'] = scorer.TIERS.get(row.get('deploy_tier'), '待核对')
+    item['primary_category'] = row.get('primary_category')
+    item['columns'] = list(columns)
+    item['age_days'] = _age_days(row.get('created_at'), today)
+    item['fresh_reasons'] = _fresh(row, today)
+    item['readme_excerpt'] = (row.get('readme_excerpt') or '')[:600]
+    return item
+
+
+def _pick_column(rows, preset_key, per_preset, min_score, used=None, new_days=DEFAULT_NEW_DAYS):
+    """Only freshly created repositories (created_at within new_days), never old stars."""
+    used = used or set()
+    groups = config.PRESETS[preset_key]['keyword_groups']
+    names = set(groups)
+    core = CORE_CATEGORIES.get(preset_key, set())
+
+    def rank(r):
+        age = _age_days(r.get('created_at')) or 999
+        return (r['primary_category'] in core, r['score_total'] - age * 2,
+                r['score_total'], r.get('stars_1d') or 0, r.get('created_at') or '')
+
+    def pool(max_age, cutoff):
+        out = []
+        for r in rows:
+            age = _age_days(r.get('created_at'))
+            if r['full_name'] in used or age is None or not (0 <= age <= max_age):
+                continue
+            if r['primary_category'] in names and r['score_total'] >= cutoff:
+                if (r.get('description') or '').strip() or (r.get('readme_excerpt') or '').strip():
+                    out.append(r)
+        return out
+
+    for max_age, cutoff in ((new_days, min_score), (new_days, max(15, min_score - 12)),
+                            (min(new_days * 2, 30), min_score), (min(new_days * 3, 60), 20)):
+        found = pool(max_age, cutoff)
+        if len(found) >= per_preset:
+            return sorted(found, key=rank, reverse=True)[:per_preset]
+    found = pool(min(new_days * 3, 60), 0)
+    return sorted(found, key=rank, reverse=True)[:per_preset]
+
+
+def collect(limit_enrich=DEFAULT_LIMIT_ENRICH, per_preset=DEFAULT_PER_PRESET,
+            min_score=DEFAULT_MIN_SCORE, no_scan=False, new_days=DEFAULT_NEW_DAYS):
+    """Run one full scan per preset, snapshot each column, restore original config."""
+    load_env()
+    cfg_path = ROOT / 'config.json'
+    backup = ROOT / 'data' / 'config_backup_before_daily.json'
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    original = cfg_path.read_text(encoding='utf-8-sig') if cfg_path.exists() else None
+    today = day_str()
+    out = publish_dir(today)
+    runs, by_column, used = [], {}, set()
+
+    try:
+        if original is not None:
+            backup.write_text(original, encoding='utf-8')
+        for key, title, desc in COLUMNS:
+            config.update(ROOT, {'preset': key})
+            radar = Radar(ROOT)
+            if no_scan:
+                run = {'mode': 'full', 'status': 'skipped', 'repos_updated': 0}
+            else:
+                run = radar.scan('full', limit_enrich=limit_enrich)
+            runs.append(dict(preset=key, column=title, mode=run['mode'], status=run['status'],
+                             repos_updated=run.get('repos_updated'),
+                             trending_count=run.get('trending_count'),
+                             search_count=run.get('search_count'),
+                             rate_limit_remaining=run.get('rate_limit_remaining'),
+                             error_text=run.get('error_text')))
+            with db.session(ROOT) as c:
+                rows = queries.select(c, 'ranked', limit=-1, export=True)['items']
+                created = {r['full_name']: r['created_at']
+                           for r in db.rows(c, 'SELECT full_name, created_at FROM repos')}
+            for r in rows:
+                r['created_at'] = created.get(r['full_name'])
+            picked = _pick_column(rows, key, per_preset, min_score, used, new_days)
+            used.update(r['full_name'] for r in picked)
+            by_column[key] = [_compact(r, [title], today) for r in picked]
+            write_json(out / 'columns' / f'{key}.json',
+                       dict(preset=key, column=title, description=desc, date=today,
+                            scan=run, items=by_column[key]))
+    finally:
+        # Direct write avoids extra replace/delete syscalls during unattended runs.
+        if original is not None:
+            cfg_path.write_text(original, encoding='utf-8')
+        else:
+            cfg_path.write_text(config.dumps(config.DEFAULTS), encoding='utf-8')
+        # Restore live scores/exports to the user's original preset.
+        try:
+            Radar(ROOT)
+            exporter.export(ROOT)
+        except Exception:
+            pass
+
+    merged = {}
+    for key, title, _ in COLUMNS:
+        for item in by_column.get(key, []):
+            name = item['full_name']
+            if name in merged:
+                merged[name]['columns'] = list(dict.fromkeys(merged[name]['columns'] + [title]))
+            else:
+                merged[name] = item
+    candidates = dict(date=today, generated_at=db.now(), columns=[
+        dict(key=k, title=t, description=d, count=len(by_column.get(k, [])))
+        for k, t, d in COLUMNS], runs=runs, items=list(merged.values()))
+    write_json(out / 'candidates.json', candidates)
+    write_json(out / 'collect_result.json', dict(
+        date=today, total=len(merged), new_days=new_days,
+        per_column={k: len(v) for k, v in by_column.items()},
+        runs=runs, candidates=str((out / 'candidates.json').resolve())))
+    return candidates
+
+
+def _zh_fallback(item):
+    """Deterministic Chinese fallback when AI-polished copy is unavailable."""
+    desc = (item.get('description') or '').strip()
+    name = item.get('display_name') or item['full_name']
+    tagline = item.get('one_liner_zh') or desc or '用途待核对，请查看原始说明'
+    if not re.search('[一-龥]', tagline):
+        tagline = f'{name}：{desc[:120]}' if desc else f'{name}：用途待核对'
+    parts = []
+    if desc:
+        parts.append(f'原始说明：{desc[:300]}')
+    if item.get('target_audience'):
+        parts.append(f'适用人群：{item["target_audience"]}')
+    if item.get('input_output'):
+        parts.append(f'核心场景：{item["input_output"]}')
+    parts.append(f'部署门槛：{item.get("deploy_label")}，{item.get("deploy_reason") or "待核对"}')
+    if item.get('caveats'):
+        parts.append(f'边界提示：{item["caveats"]}')
+    if item.get('latest_release_tag'):
+        parts.append(f'最新版本：{item["latest_release_tag"]}')
+    return dict(
+        title_zh=name,
+        tagline_zh=tagline,
+        summary_zh='；'.join(parts),
+        highlights_zh='；'.join(item.get('fresh_reasons') or [item.get('source_summary') or 'GitHub 公开项目']),
+        translation_status='auto',
+    )
+
+
+def render(date=None, zh_path=None):
+    today = date or day_str()
+    out = publish_dir(today)
+    data = read_json(out / 'candidates.json')
+    if data is None:
+        raise SystemExit(f'缺少候选数据：{out / "candidates.json"}，请先运行 collect')
+    zh = read_json(zh_path) if zh_path else read_json(out / 'content_zh.json')
+    if isinstance(zh, list):
+        zh = {r['full_name']: r for r in zh if isinstance(r, dict) and r.get('full_name')}
+    zh = zh or {}
+    for item in data['items']:
+        copy = zh.get(item['full_name']) or {}
+        fallback = _zh_fallback(item)
+        item['content_zh'] = {
+            'title_zh': copy.get('title_zh') or fallback['title_zh'],
+            'tagline_zh': copy.get('tagline_zh') or fallback['tagline_zh'],
+            'summary_zh': copy.get('summary_zh') or fallback['summary_zh'],
+            'highlights_zh': copy.get('highlights_zh') or fallback['highlights_zh'],
+            'translation_status': copy.get('translation_status', 'ai' if copy else 'auto'),
+        }
+    SITE.mkdir(parents=True, exist_ok=True)
+    (SITE / 'data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    (SITE / 'styles.css').write_text(STYLES, encoding='utf-8')
+    (SITE / 'app.js').write_text(APP_JS, encoding='utf-8')
+    (SITE / 'index.html').write_text(INDEX_HTML.replace('__DATE__', today), encoding='utf-8')
+    write_json(out / 'render_result.json', dict(date=today, site=str(SITE.resolve()),
+               items=len(data['items']), ai_polished=sum(
+                   1 for i in data['items'] if i['content_zh']['translation_status'] == 'ai')))
+    return data
+
+
+def _edgeone_bin():
+    found = shutil.which('edgeone')
+    if found:
+        return found
+    for candidate in (r'C:\Program Files\nodejs\edgeone', r'C:\Program Files\nodejs\edgeone.cmd'):
+        if Path(candidate).exists():
+            return candidate
+    raise SystemExit('未找到 edgeone CLI')
+
+
+def deploy(date=None, project=DEFAULT_PROJECT):
+    load_env()
+    today = date or day_str()
+    if not (SITE / 'index.html').exists():
+        raise SystemExit('站点未生成，请先运行 render')
+    cmd = [_edgeone_bin(), 'pages', 'deploy', str(SITE.resolve()), '-n', project, '-e', 'production']
+    token = os.getenv('EDGEONE_API_TOKEN', '').strip()
+    if token:
+        cmd += ['-t', token]
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    output = (proc.stdout or '') + '\n' + (proc.stderr or '')
+    urls = list(dict.fromkeys(URL_RE.findall(output)))
+    result = dict(date=today, project=project, returncode=proc.returncode,
+                  urls=urls, output=output[-3000:].replace(token, '[已隐藏]') if token else output[-3000:])
+    write_json(publish_dir(today) / 'deploy_result.json', result)
+    if proc.returncode != 0:
+        raise SystemExit('EdgeOne 部署失败：\n' + result['output'])
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description='开源雷达每日四栏目调研与 EdgeOne 发布')
+    sub = p.add_subparsers(dest='action', required=True)
+    c = sub.add_parser('collect')
+    c.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
+    c.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
+    c.add_argument('--min-score', type=int, default=DEFAULT_MIN_SCORE)
+    c.add_argument('--new-days', type=int, default=DEFAULT_NEW_DAYS)
+    c.add_argument('--no-scan', action='store_true')
+    r = sub.add_parser('render')
+    r.add_argument('--date', default=None)
+    r.add_argument('--zh', default=None)
+    d = sub.add_parser('deploy')
+    d.add_argument('--date', default=None)
+    d.add_argument('--project', default=DEFAULT_PROJECT)
+    full = sub.add_parser('daily')
+    full.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
+    full.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
+    full.add_argument('--min-score', type=int, default=DEFAULT_MIN_SCORE)
+    full.add_argument('--new-days', type=int, default=DEFAULT_NEW_DAYS)
+    full.add_argument('--no-scan', action='store_true')
+    full.add_argument('--no-deploy', action='store_true')
+    full.add_argument('--zh', default=None)
+    full.add_argument('--project', default=DEFAULT_PROJECT)
+    args = p.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        if stream:
+            stream.reconfigure(encoding='utf-8')
+    if args.action == 'collect':
+        res = collect(args.limit_enrich, args.per_preset, args.min_score,
+                      args.no_scan, args.new_days)
+        print(json.dumps(res['runs'], ensure_ascii=False, indent=2))
+    elif args.action == 'render':
+        res = render(args.date, args.zh)
+        print(json.dumps({'date': res['date'], 'items': len(res['items'])}, ensure_ascii=False))
+    elif args.action == 'deploy':
+        res = deploy(args.date, args.project)
+        print(json.dumps({'project': res['project'], 'urls': res['urls']}, ensure_ascii=False))
+    else:
+        res = collect(args.limit_enrich, args.per_preset, args.min_score,
+                      args.no_scan, args.new_days)
+        render(res['date'], args.zh)
+        print(json.dumps({'date': res['date'], 'items': len(res['items']),
+                          'new_days': args.new_days,
+                          'per_column': {c['key']: c['count'] for c in res['columns']}},
+                         ensure_ascii=False))
+        if not args.no_deploy:
+            dep = deploy(res['date'], args.project)
+            print(json.dumps({'deploy_urls': dep['urls']}, ensure_ascii=False))
+
+
+INDEX_HTML = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 开源雷达 · __DATE__</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">OPEN SOURCE RADAR · DAILY</div>
+    <h1>GitHub 开源项目雷达</h1>
+    <p class="sub">四大栏目每日调研 · 只收录刚刚冒出来的新项目（近 7 天新建）· 中文翻译、核心表达与简介分析</p>
+    <div class="meta"><span id="dateText">__DATE__</span><span id="countText"></span><span id="scanText"></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索项目名、中文简介、核心表达或关键词…">
+    <select id="sort">
+      <option value="created">按最新创建</option>
+      <option value="score">按综合分</option>
+      <option value="stars_1d">按今日 Star 增长</option>
+      <option value="stars_total">按总 Star</option>
+    </select>
+  </div>
+  <section id="grid" class="grid"></section>
+  <footer>数据来源：GitHub Trending / Search API / 关注作者 · 评分来自本地 9 维证据模型，非实测结论 · 每日自动更新</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
+"""
+
+STYLES = """:root{--bg:#f6f8fb;--card:#fff;--ink:#111827;--muted:#5b6472;--line:#e5e9f0;--accent:#1d4ed8;--soft:#eef4ff;--warn:#b45309;--ok:#047857}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:44px 0 38px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:#93c5fd;font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;letter-spacing:-.02em}.sub{margin:0;color:#cbd5e1}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.toolbar{display:flex;gap:10px;margin-bottom:18px}
+#q{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+#sort{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h2{margin:0 0 4px;font-size:19px;line-height:1.35}
+.slug{color:var(--muted);font-size:12px;word-break:break-all}
+.score{white-space:nowrap;background:var(--soft);color:var(--accent);font-weight:800;font-size:18px;padding:4px 10px;border-radius:8px}
+.tagline{margin:12px 0 8px;font-weight:600;color:#0f172a}
+.summary{margin:0;color:#374151;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;color:#334155}
+.chip.fresh{background:#ecfdf5;border-color:#a7f3d0;color:var(--ok)}
+.chip.warn{background:#fffbeb;border-color:#fde68a;color:var(--warn)}
+.details{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.details b{color:#334155}
+.links{margin-top:12px;display:flex;gap:14px;align-items:center;font-size:13px}
+.links a{color:var(--accent);text-decoration:none;font-weight:600}.links a:hover{text-decoration:underline}
+footer{margin:36px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:0 14px}}
+"""
+
+APP_JS = r"""fetch('data.json').then(r=>r.json()).then(d=>{
+  const cols=d.columns||[]; let active=cols[0]?.key||'all';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num=n=>n==null?'—':Number(n).toLocaleString('en-US');
+  document.getElementById('dateText').textContent='日期 '+d.date;
+  document.getElementById('countText').textContent='收录 '+d.items.length+' 个项目';
+  const okRuns=(d.runs||[]).filter(r=>r.status==='success').length;
+  document.getElementById('scanText').textContent='扫描 '+okRuns+'/'+(d.runs||[]).length+' 栏目完成';
+  const tabs=document.getElementById('tabs');
+  tabs.innerHTML=cols.map(c=>`<button class="tab" data-key="${esc(c.key)}">${esc(c.title)} <small>(${c.count})</small></button>`).join('');
+  tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;active=b.dataset.key;draw();});
+  const q=document.getElementById('q'), sort=document.getElementById('sort');
+  q.addEventListener('input',draw); sort.addEventListener('change',draw);
+  function draw(){
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.key===active));
+    const kw=q.value.trim().toLowerCase();
+    const colTitle=(d.columns.find(c=>c.key===active)||{}).title;
+    let rows=d.items.filter(r=>!colTitle||(r.columns||[]).includes(colTitle));
+    if(kw)rows=rows.filter(r=>[r.full_name,r.description,r.content_zh.title_zh,r.content_zh.tagline_zh,r.content_zh.summary_zh,r.primary_category].join(' ').toLowerCase().includes(kw));
+    rows.sort((a,b)=>sort.value==='created'?String(b.created_at||'').localeCompare(String(a.created_at||'')):sort.value==='stars_1d'?(b.stars_1d||0)-(a.stars_1d||0):sort.value==='stars_total'?(b.stars_total||0)-(a.stars_total||0):b.score_total-a.score_total);
+    document.getElementById('grid').innerHTML=rows.map(r=>{
+      const c=r.content_zh||{};
+      const chips=[`<span class="chip">${esc(r.score_total)} 分 · ${esc(r.deploy_label)}</span>`,
+        `<span class="chip">★ ${num(r.stars_total)}</span>`,
+        r.stars_1d?`<span class="chip">今日 +${num(r.stars_1d)}</span>`:'',
+        r.license_spdx&&r.license_spdx!=='NOASSERTION'?`<span class="chip">${esc(r.license_spdx)}</span>`:'',
+        ...(r.fresh_reasons||[]).map(x=>`<span class="chip fresh">${esc(x)}</span>`),
+        c.translation_status==='ai'?'<span class="chip fresh">中文精修</span>':''].filter(Boolean).join('');
+      const bd=(r.breakdown||[]).filter(x=>x.score).slice(0,4).map(x=>`${esc(x.label)} ${x.score}/${x.max}`).join(' · ');
+      return `<article class="card"><div class="card-top"><div><h2>${esc(c.title_zh||r.display_name)}</h2>
+        <div class="slug">${esc(r.display_name)} · ${esc((r.columns||[]).join(' / '))}</div></div>
+        <div class="score">${esc(r.score_total)}</div></div>
+        <p class="tagline">${esc(c.tagline_zh)}</p>
+        <p class="summary">${esc(c.summary_zh)}</p>
+        <div class="chips">${chips}</div>
+        <div class="details"><b>新建时间：</b>${esc(String(r.created_at||'—').slice(0,10))}（${r.age_days==null?'未知':r.age_days<=0?'今日':r.age_days+' 天前'}）<br>
+        <b>亮点与来源：</b>${esc(c.highlights_zh||r.source_summary||'—')}<br>
+        <b>评分依据：</b>${esc(bd||'—')}<br>
+        <b>边界：</b>${esc(r.caveats||'—')}<br>
+        <b>验证建议：</b>${esc(r.test_material_hint||'—')}</div>
+        <div class="links"><a href="${esc(r.html_url)}" target="_blank" rel="noopener">打开 GitHub 仓库 ↗</a>
+        ${r.latest_release_tag?`<span>版本 ${esc(r.latest_release_tag)}</span>`:''}
+        <span>${esc(r.source_summary||'')}</span></div></article>`;
+    }).join('')||'<p>该栏目暂无符合条件的仓库。</p>';
+  }
+  draw();
+});
+"""
+
+
+if __name__ == '__main__':
+    main()
