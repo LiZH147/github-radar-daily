@@ -314,6 +314,27 @@ class GitHub:
                 self.warnings.append(f"{label} 跳过一条非公开或无效的仓库记录")
         return rows
 
+    def search_newstars(self, keywords, created_after, min_stars=90, limit=100, pages=1):
+        """Search recently created, already-popular repositories (rising stars)."""
+        result = {}
+        chunks = [keywords[i:i + 5] for i in range(0, len(keywords), 5)] or [[]]
+        for terms in chunks:
+            for page in range(1, pages + 1):
+                if self.search_stopped:
+                    break
+                words = [k.strip().replace('"', '') for k in terms if k.strip()]
+                prefix = " OR ".join(f'"{k}"' for k in words)
+                query = (prefix + ' ' if prefix else '') + (
+                    f"created:>{created_after} stars:>={min_stars} is:public fork:false")
+                url = API + "/search/repositories?" + urlencode(
+                    dict(q=query, sort="stars", order="desc", per_page=limit, page=page))
+                body = self._request(url, "新星搜索", "search")
+                if not isinstance(body, dict) or "items" not in body:
+                    continue
+                for item in self._items(body["items"], "新星搜索"):
+                    result[item["full_name"]] = item
+        return list(result.values())
+
     def search(self, keywords):
         # GitHub Search accepts at most five OR operators in a query.
         cutoff = (date.today() - timedelta(days=30)).isoformat()
