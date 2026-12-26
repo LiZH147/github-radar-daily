@@ -16,13 +16,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 from core import config
 from core import db
 from core import exporter
+from core import github_fetcher
 from core import queries
-from core.radar import Radar
+from core.radar import Radar, upsert
 from core import scorer
 
 ROOT = Path(__file__).resolve().parent
@@ -37,6 +38,7 @@ COLUMNS = (
 DEFAULT_LIMIT_ENRICH = 80
 DEFAULT_PER_PRESET = 12
 DEFAULT_MIN_SCORE = 35
+DEFAULT_MIN_STARS = 90
 DEFAULT_NEW_DAYS = 7
 DEFAULT_PROJECT = 'github-radar-daily'
 PUBLISH_TARGETS = ('edgeone', 'cloudflare', 'local')
@@ -111,7 +113,8 @@ def _fresh(row, today):
 
 def _compact(row, columns, today):
     keys = ('full_name', 'display_name', 'html_url', 'description', 'language',
-            'created_at', 'stars_total', 'stars_1d', 'stars_7d', 'license_spdx', 'score_total',
+            'created_at', 'stars_total', 'stars_1d', 'stars_7d', 'forks', 'open_issues',
+            'size', 'homepage', 'license_spdx', 'score_total',
             'deploy_tier', 'deploy_reason', 'one_liner_zh', 'target_audience',
             'input_output', 'caveats', 'test_material_hint', 'latest_release_tag',
             'pushed_at', 'latest_release_at', 'source_summary', 'reasons',
@@ -126,90 +129,127 @@ def _compact(row, columns, today):
     return item
 
 
-def _pick_column(rows, preset_key, per_preset, min_score, used=None, new_days=DEFAULT_NEW_DAYS):
-    """Only freshly created repositories (created_at within new_days), never old stars."""
+# Cloned/SEO-farmed repos that piggyback on well-known product names to farm stars.
+SPAM_REPO_NAMES = (
+    'milvus', 'qdrant', 'turbopuffer', 'browser-use', 'semantic-kernel',
+    'multi-on', 'runpod-cli', 'llm-cli-simonw', 'claude-code-skills',
+    'prometheus-prompts', 'refact-ai', 'fabfilter', 'waves-', 'cherry-audio',
+    'softube', 'u-he-', 'eventide-', 'exponential-audio', 'gta6', 'vodka',
+    'prompthub-ai', 'axolotl',
+)
+# Bulk-generated SEO descriptions: "For <role>, <product> is the ..." / "<product>; <pitch>"
+SPAM_DESC_RE = re.compile(
+    r'^(?:For [^,]{3,70}, [A-Z][\w\s.\-]{2,60} is the |'
+    r'[A-Z][\w\s.\-]{2,60}; (?:a |an |the |command|digital|structured|vocal|dynamics|audio))',
+    re.I)
+SPAM_ROLE_RE = re.compile(
+    r'Windows (?:plugin|desktop|app)|mixing (?:and mastering )?engineers|'
+    r'synthesizer players|post-production sound mixers|modular synth newcomers|'
+    r'synth and DAW users|developers who script against LLM APIs', re.I)
+
+
+def _is_spam(row):
+    name = (row.get('full_name') or '').lower().split('/')[-1]
+    desc = (row.get('description') or '').strip()
+    forks = row.get('forks') or 0
+    issues = row.get('open_issues') or 0
+    size = row.get('size') or 0
+    homepage = (row.get('homepage') or '').lower()
+    # Bulk star-farming networks: 0 forks, 0 issues, ~1 MB template repo,
+    # often paired with an auto-generated <owner>.github.io/<repo>/ landing page.
+    if forks == 0 and issues == 0 and size <= 2000:
+        return True
+    if '.github.io/' in homepage and forks <= 1 and issues == 0:
+        return True
+    if any(bad in name for bad in SPAM_REPO_NAMES):
+        return True
+    if SPAM_DESC_RE.search(desc) or SPAM_ROLE_RE.search(desc):
+        return True
+    return False
+
+
+def _pick_column(rows, preset_key, per_preset, min_score, used=None,
+                 new_days=DEFAULT_NEW_DAYS, min_stars=DEFAULT_MIN_STARS):
+    """Rising stars only: created within new_days, >= min_stars, column-relevant, non-spam."""
     used = used or set()
     groups = config.PRESETS[preset_key]['keyword_groups']
     names = set(groups)
     core = CORE_CATEGORIES.get(preset_key, set())
+    core_terms = [t for g, gg in groups.items() if g in core for t in gg['keywords']]
+    all_terms = [t for gg in groups.values() for t in gg['keywords']]
+
+    def eligible(r):
+        age = _age_days(r.get('created_at'))
+        if r['full_name'] in used or age is None or not (0 <= age <= new_days):
+            return False
+        if (r.get('stars_total') or 0) < min_stars or _is_spam(r):
+            return False
+        return bool((r.get('description') or '').strip() or (r.get('topics_json') or '').strip())
 
     def rank(r):
-        age = _age_days(r.get('created_at')) or 999
-        return (r['primary_category'] in core, r['score_total'] - age * 2,
-                r['score_total'], r.get('stars_1d') or 0, r.get('created_at') or '')
+        text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
+        return (scorer.hits(text, core_terms), r.get('stars_total') or 0,
+                r['primary_category'] in core, r['score_total'],
+                -(_age_days(r.get('created_at')) or 999))
 
-    def pool(max_age, cutoff):
-        out = []
-        for r in rows:
-            age = _age_days(r.get('created_at'))
-            if r['full_name'] in used or age is None or not (0 <= age <= max_age):
-                continue
-            if r['primary_category'] in names and r['score_total'] >= cutoff:
-                if (r.get('description') or '').strip() or (r.get('readme_excerpt') or '').strip():
-                    out.append(r)
-        return out
-
-    for max_age, cutoff in ((new_days, min_score), (new_days, max(15, min_score - 12)),
-                            (min(new_days * 2, 30), min_score), (min(new_days * 3, 60), 20)):
-        found = pool(max_age, cutoff)
-        if len(found) >= per_preset:
-            return sorted(found, key=rank, reverse=True)[:per_preset]
-    found = pool(min(new_days * 3, 60), 0)
+    found = []
+    seen = set(used)
+    for r in rows:
+        if r['full_name'] in seen or not eligible(r):
+            continue
+        text = ' '.join([r.get('description') or '', r.get('topics_json') or ''])
+        if r['primary_category'] in names or scorer.hits(text, all_terms):
+            found.append(r)
+            seen.add(r['full_name'])
     return sorted(found, key=rank, reverse=True)[:per_preset]
 
 
+def scan_newstars(new_days=DEFAULT_NEW_DAYS, min_stars=DEFAULT_MIN_STARS, cfg=None):
+    """Use GitHub Search to pull recently created repos that already have traction."""
+    cfg = cfg or config.load(ROOT)
+    created_after = (date.today() - timedelta(days=new_days)).isoformat()
+    gh = github_fetcher.GitHub(config.token(cfg))
+    patches = {}
+    for key, _, _ in COLUMNS:
+        groups = config.PRESETS[key]['keyword_groups']
+        core = CORE_CATEGORIES.get(key, set())
+        terms = [t for g, gg in groups.items() if g in core for t in gg['keywords']]
+        for p in gh.search_newstars(terms, created_after, min_stars, limit=100):
+            patches[p['full_name']] = p
+    for p in gh.search_newstars([], created_after, min_stars, limit=100, pages=2):
+        patches[p['full_name']] = p
+    with db.session(ROOT, True) as c:
+        for name, patch in patches.items():
+            upsert(c, name, cfg, patch, ['NEW-STAR'])
+    return dict(mode='newstars', status='success' if patches else 'partial',
+                repos_updated=len(patches), created_after=created_after,
+                min_stars=min_stars, warnings=gh.warnings[:10])
+
+
 def collect(limit_enrich=DEFAULT_LIMIT_ENRICH, per_preset=DEFAULT_PER_PRESET,
-            min_score=DEFAULT_MIN_SCORE, no_scan=False, new_days=DEFAULT_NEW_DAYS):
-    """Run one full scan per preset, snapshot each column, restore original config."""
+            min_score=DEFAULT_MIN_SCORE, no_scan=False, new_days=DEFAULT_NEW_DAYS,
+            min_stars=DEFAULT_MIN_STARS):
+    """Pull rising stars (created recently, >= min_stars) and split into four columns."""
     load_env()
-    cfg_path = ROOT / 'config.json'
-    backup = ROOT / 'data' / 'config_backup_before_daily.json'
-    backup.parent.mkdir(parents=True, exist_ok=True)
-    original = cfg_path.read_text(encoding='utf-8-sig') if cfg_path.exists() else None
     today = day_str()
     out = publish_dir(today)
     runs, by_column, used = [], {}, set()
-
-    try:
-        if original is not None:
-            backup.write_text(original, encoding='utf-8')
-        for key, title, desc in COLUMNS:
-            config.update(ROOT, {'preset': key})
-            radar = Radar(ROOT)
-            if no_scan:
-                run = {'mode': 'full', 'status': 'skipped', 'repos_updated': 0}
-            else:
-                run = radar.scan('full', limit_enrich=limit_enrich)
-            runs.append(dict(preset=key, column=title, mode=run['mode'], status=run['status'],
-                             repos_updated=run.get('repos_updated'),
-                             trending_count=run.get('trending_count'),
-                             search_count=run.get('search_count'),
-                             rate_limit_remaining=run.get('rate_limit_remaining'),
-                             error_text=run.get('error_text')))
-            with db.session(ROOT) as c:
-                rows = queries.select(c, 'ranked', limit=-1, export=True)['items']
-                created = {r['full_name']: r['created_at']
-                           for r in db.rows(c, 'SELECT full_name, created_at FROM repos')}
-            for r in rows:
-                r['created_at'] = created.get(r['full_name'])
-            picked = _pick_column(rows, key, per_preset, min_score, used, new_days)
-            used.update(r['full_name'] for r in picked)
-            by_column[key] = [_compact(r, [title], today) for r in picked]
-            write_json(out / 'columns' / f'{key}.json',
-                       dict(preset=key, column=title, description=desc, date=today,
-                            scan=run, items=by_column[key]))
-    finally:
-        # Direct write avoids extra replace/delete syscalls during unattended runs.
-        if original is not None:
-            cfg_path.write_text(original, encoding='utf-8')
-        else:
-            cfg_path.write_text(config.dumps(config.DEFAULTS), encoding='utf-8')
-        # Restore live scores/exports to the user's original preset.
-        try:
-            Radar(ROOT)
-            exporter.export(ROOT)
-        except Exception:
-            pass
+    run = ({'mode': 'newstars', 'status': 'skipped', 'repos_updated': 0}
+           if no_scan else scan_newstars(new_days, min_stars))
+    runs.append(dict(preset='rising_stars', column='新星搜索', **run))
+    with db.session(ROOT) as c:
+        rows = queries.select(c, 'ranked', limit=-1, export=True)['items']
+        extra = {r['full_name']: r for r in db.rows(
+            c, 'SELECT full_name, created_at, forks, open_issues, size, homepage FROM repos')}
+    for r in rows:
+        r.update(extra.get(r['full_name']) or {})
+    for key, title, desc in COLUMNS:
+        picked = _pick_column(rows, key, per_preset, min_score, used, new_days, min_stars)
+        used.update(r['full_name'] for r in picked)
+        by_column[key] = [_compact(r, [title], today) for r in picked]
+        write_json(out / 'columns' / f'{key}.json',
+                   dict(preset=key, column=title, description=desc, date=today,
+                        scan=run, items=by_column[key]))
 
     merged = {}
     for key, title, _ in COLUMNS:
@@ -224,7 +264,7 @@ def collect(limit_enrich=DEFAULT_LIMIT_ENRICH, per_preset=DEFAULT_PER_PRESET,
         for k, t, d in COLUMNS], runs=runs, items=list(merged.values()))
     write_json(out / 'candidates.json', candidates)
     write_json(out / 'collect_result.json', dict(
-        date=today, total=len(merged), new_days=new_days,
+        date=today, total=len(merged), new_days=new_days, min_stars=min_stars,
         per_column={k: len(v) for k, v in by_column.items()},
         runs=runs, candidates=str((out / 'candidates.json').resolve())))
     return candidates
@@ -431,6 +471,7 @@ def main():
     c.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
     c.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
     c.add_argument('--min-score', type=int, default=DEFAULT_MIN_SCORE)
+    c.add_argument('--min-stars', type=int, default=DEFAULT_MIN_STARS)
     c.add_argument('--new-days', type=int, default=DEFAULT_NEW_DAYS)
     c.add_argument('--no-scan', action='store_true')
     r = sub.add_parser('render')
@@ -447,6 +488,7 @@ def main():
     full.add_argument('--limit-enrich', type=int, default=DEFAULT_LIMIT_ENRICH)
     full.add_argument('--per-preset', type=int, default=DEFAULT_PER_PRESET)
     full.add_argument('--min-score', type=int, default=DEFAULT_MIN_SCORE)
+    full.add_argument('--min-stars', type=int, default=DEFAULT_MIN_STARS)
     full.add_argument('--new-days', type=int, default=DEFAULT_NEW_DAYS)
     full.add_argument('--no-scan', action='store_true')
     full.add_argument('--no-deploy', action='store_true', help='等价于 --publish-to local --no-open')
@@ -460,7 +502,7 @@ def main():
             stream.reconfigure(encoding='utf-8')
     if args.action == 'collect':
         res = collect(args.limit_enrich, args.per_preset, args.min_score,
-                      args.no_scan, args.new_days)
+                      args.no_scan, args.new_days, args.min_stars)
         print(json.dumps(res['runs'], ensure_ascii=False, indent=2))
     elif args.action == 'render':
         res = render(args.date, args.zh)
@@ -474,10 +516,10 @@ def main():
         target = 'local' if args.no_deploy else args.publish_to
         open_local = not (args.no_deploy or args.no_open)
         res = collect(args.limit_enrich, args.per_preset, args.min_score,
-                      args.no_scan, args.new_days)
+                      args.no_scan, args.new_days, args.min_stars)
         render(res['date'], args.zh)
         print(json.dumps({'date': res['date'], 'items': len(res['items']),
-                          'new_days': args.new_days,
+                          'new_days': args.new_days, 'min_stars': args.min_stars,
                           'per_column': {c['key']: c['count'] for c in res['columns']}},
                          ensure_ascii=False))
         dep = deploy(res['date'], args.project, target, open_local)
@@ -498,7 +540,7 @@ INDEX_HTML = """<!doctype html>
   <div class="wrap">
     <div class="eyebrow">OPEN SOURCE RADAR · DAILY</div>
     <h1>GitHub 开源项目雷达</h1>
-    <p class="sub">四大栏目每日调研 · 只收录刚刚冒出来的新项目（近 7 天新建）· 中文翻译、核心表达与简介分析</p>
+    <p class="sub">四大栏目每日调研 · 只收录近 7 天新建且 ≥90 Star 的冒头新星 · 中文翻译、核心表达与简介分析</p>
     <div class="meta"><span id="dateText">__DATE__</span><span id="countText"></span><span id="scanText"></span></div>
   </div>
 </header>
