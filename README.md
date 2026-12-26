@@ -11,7 +11,12 @@
 
 依赖已全部整合到 `core/`，本仓库可独立运行，无需外部项目。
 
+<img width="1785" height="1251" alt="image" src="https://github.com/user-attachments/assets/158149c4-f053-405c-b92c-f996092f00fe" />
+
+
 ## 快速开始
+
+直接告诉你的 agent (codex/workbuddy等) :  定时任务安装 https://github.com/liangdabiao/github-radar-daily
 
 ```shell
 # 1. 准备 GitHub 令牌（只用于提高 API 配额，切勿提交）
@@ -60,9 +65,6 @@ python -X utf8 main.py daily --publish-to local
 - 四栏目各取 `--per-preset` 个、跨栏目去重；各栏目核心赛道优先。
 - 中文文案须覆盖全部上线项目，包含中文译名、一句话核心表达、2–3 句简介分析、亮点与来源依据；无证据写「待核对」。
 
-## 安全
-
-`.env`、`config.json`、`.edgeone/`、`data/`、`exports/`、`site/` 均已加入 `.gitignore`。不要提交 `GITHUB_TOKEN`、`EDGEONE_API_TOKEN`、`CLOUDFLARE_API_TOKEN`、个人配置或平台登录态。
 
 ## 致谢
 
