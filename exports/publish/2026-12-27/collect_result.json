@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-27",
+  "total": 34,
+  "new_days": 7,
+  "min_stars": 90,
+  "per_column": {
+    "ai_general": 12,
+    "ecommerce": 3,
+    "creator": 7,
+    "developer": 12
+  },
+  "runs": [
+    {
+      "preset": "rising_stars",
+      "column": "新星搜索",
+      "mode": "newstars",
+      "status": "success",
+      "repos_updated": 685,
+      "created_after": "2026-12-20",
+      "min_stars": 90,
+      "warnings": []
+    }
+  ],
+  "candidates": "/home/hatch/workspace/github-radar-daily/exports/publish/2026-12-27/candidates.json"
+}

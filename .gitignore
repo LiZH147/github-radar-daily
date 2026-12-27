@@ -5,6 +5,8 @@ config.json
 .edgeone/
 site/
 data/
-exports/
+exports/*
+!exports/publish/
+!exports/publish/**
 *.log
 *.sqlite3*

@@ -1,0 +1,331 @@
+{
+ "yetone/alma": {
+  "title_zh": "Alma 跨平台 Agent 客户端",
+  "tagline_zh": "给 AI Agent 一套运行框架和图形界面，手机电脑都能用",
+  "summary_zh": "Alma 是 AI agent harness，同时是 herdr 的 GUI 客户端，覆盖 macOS、Windows、Linux、iPhone 和 Android。创建 2 天已 5564 Star、894 Fork，是本期增速最高的项目。具体支持哪些模型与工具协议，候选数据未说明，待核对。",
+  "highlights_zh": "2 天 5564 Star；五平台覆盖；MIT 协议",
+  "translation_status": "ai"
+ },
+ "fursonek/smooth": {
+  "title_zh": "Smooth Win11 桌面外壳",
+  "tagline_zh": "用 Rust 重做 Windows 11 的任务栏、开始菜单和窗口切换",
+  "summary_zh": "Smooth 为 Windows 11 提供顶栏、主页面板、开始菜单与窗口切换器，Rust 编写。创建 2 天 3937 Star。安装方式与系统版本兼容性待核对。",
+  "highlights_zh": "Rust 编写；2 天 3937 Star；GPL-3.0",
+  "translation_status": "ai"
+ },
+ "context-dot-dev/blood-browser": {
+  "title_zh": "Blood Browser 无头浏览器",
+  "tagline_zh": "一个文件集齐 HTML、Markdown、截图与三大自动化框架接口",
+  "summary_zh": "Blood Browser 是从零写的无头浏览器，单文件同时提供 HTML、Markdown、截图，以及 Playwright、Puppeteer、Selenium 和 MCP 接口。创建 1 天 850 Star。Blood 语言生态与稳定性待核对。",
+  "highlights_zh": "单文件；兼容 Playwright/Puppeteer/Selenium/MCP；MIT",
+  "translation_status": "ai"
+ },
+ "adaptyteam/paywall-expert": {
+  "title_zh": "Paywall Expert 付费墙顾问 Skill",
+  "tagline_zh": "Claude Code 技能：付费墙该上、该等还是该回滚，算清背后的钱",
+  "summary_zh": "Adapty 团队出品的 Claude Code skill，专门辅助 paywall 与定价决策，给出上线、暂缓或回滚建议并附收入测算。创建 2 天 1206 Star。测算模型细节待核对。",
+  "highlights_zh": "出品方为订阅工具厂商 Adapty；决策附金额依据；MIT",
+  "translation_status": "ai"
+ },
+ "khang99kl/ai-pentest": {
+  "title_zh": "AI渗透 Web 安全评估包",
+  "tagline_zh": "面向授权资产的 AI 渗透测试：枚举端点、fuzz 参数、出多格式报告",
+  "summary_zh": "AI渗透是面向授权资产的 Web 安全评估工具包，含被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试与验证重放，可导出 HTML/JSON/DOCX/SARIF/PDF 报告。仅限授权资产使用。",
+  "highlights_zh": "中文项目；五种报告格式；授权资产限定",
+  "translation_status": "ai"
+ },
+ "abomination81/magic-scraper": {
+  "title_zh": "Magic Scraper 本地抓取器",
+  "tagline_zh": "终端或 AI 助手里跑的本地爬虫，断点可续、字段可追溯",
+  "summary_zh": "Magic Scraper 是本地 Python 网页抓取器，可供终端或 AI 助手调用，从网站、API 和文档提取 JSON/CSV，支持追溯商品字段与中断续采。创建 2 天 564 Star。",
+  "highlights_zh": "本地运行；中断续采；MIT",
+  "translation_status": "ai"
+ },
+ "connorailaurent/pawmuse": {
+  "title_zh": "PawMuse 爪语 AI 伴宠",
+  "tagline_zh": "3D/2D 桌面 AI 宠物，同步你的键鼠动作",
+  "summary_zh": "PawMuse（爪语）是 3D/2D 活体键鼠同步 AI 伴宠，宣称支持 Yamaha C5 四手联弹、AI 晨晚报、4 席云端合租、实宠照片 0.1 秒变 3D，覆盖 macOS、Windows 与 Web。上述功能均为项目自述，待核对。",
+  "highlights_zh": "中文项目；实宠照转 3D；跨平台",
+  "translation_status": "ai"
+ },
+ "qybaihe/skyphone": {
+  "title_zh": "Skyphone 手机语音操控",
+  "tagline_zh": "对着说话就能让 AI 操作你的安卓手机",
+  "summary_zh": "Skyphone 是单文件 Rust CLI，把安卓手机屏幕经 WebRTC 推流到 ChatGPT 的 Skydive 实时 computer-use 引擎，实时执行语音或文字指令。创建 6 天 1179 Star、179 Fork。依赖外部引擎的可用性待核对。",
+  "highlights_zh": "单文件 Rust CLI；WebRTC 推流；MIT",
+  "translation_status": "ai"
+ },
+ "pingdotgg/t3os": {
+  "title_zh": "T3OS Agent 操作系统",
+  "tagline_zh": "给 Agent 用的操作系统，作者自称粗糙的早期 alpha",
+  "summary_zh": "T3OS 自我定位为「An OS for your agents」，作者明确标注 pretty sloppy、early alpha、使用需谨慎。创建 5 天 975 Star。功能边界待核对，不建议生产使用。",
+  "highlights_zh": "作者明示早期 alpha；MIT",
+  "translation_status": "ai"
+ },
+ "thom-heinrich/piratecontextprotocol": {
+  "title_zh": "PCP 海盗上下文协议",
+  "tagline_zh": "一个链接就能把 LLM 接到你掌控的任何东西上",
+  "summary_zh": "PCP（Pirate Context Protocol）主张无需插件、SDK 或厂商审批，仅靠链接连接 LLM 与自有服务，甚至用 GET 请求写入——因为打开链接是几乎所有 AI agent 都能做的事。安全边界需自行评估。",
+  "highlights_zh": "零插件零 SDK；链接即接口；MIT",
+  "translation_status": "ai"
+ },
+ "sujalx77/rustyrar": {
+  "title_zh": "RustyRAR 压缩包管理器",
+  "tagline_zh": "Rust 加 Tauri 的多线程桌面归档管理器",
+  "summary_zh": "RustyRAR 是用 Rust 与 Tauri v2 构建的桌面压缩包管理器，主打快速、内存安全与多线程。创建 6 天 948 Star。支持的压缩格式清单待核对。",
+  "highlights_zh": "Rust+Tauri v2；多线程；MIT",
+  "translation_status": "ai"
+ },
+ "danielwh2/dormer": {
+  "title_zh": "Dormer 确定性渲染引擎",
+  "tagline_zh": "Rust 写的确定性渲染引擎，带 WebKit 视图与硬件媒体",
+  "summary_zh": "Dormer 是 macOS 上的确定性渲染引擎，Rust 编写，集成 WebKit 视图与硬件媒体能力。创建 3 天 420 Star。目标应用场景待核对。",
+  "highlights_zh": "确定性渲染；WebKit 集成；MIT",
+  "translation_status": "ai"
+ },
+ "motionsites-ai/cinematic-scroll": {
+  "title_zh": "Cinematic Scroll 电影感滚动站 Skill",
+  "tagline_zh": "让 AI Agent 建出随滚动播放的电影感网站",
+  "summary_zh": "MotionSites 出品的免费 skill，适用于 Claude Code、Codex 与 Cursor，附十种滚动设计及其构建提示词，生成随滚动播放的电影感网站。",
+  "highlights_zh": "附十种设计与提示词；三宿主兼容；MIT",
+  "translation_status": "ai"
+ },
+ "madriztra/madify": {
+  "title_zh": "Madify 轻量浏览器",
+  "tagline_zh": "约 1MB 的 Rust 浏览器：加密 DNS、广告拦截、私密标签自关",
+  "summary_zh": "Madify 是面向 Windows 10/11 的轻量浏览器，Rust 编写，体积约 1 MB，带 12 套主题、加密 DNS、广告拦截与自关闭私密标签。创建 5 天 653 Star。渲染引擎来源待核对。",
+  "highlights_zh": "约 1 MB 体积；加密 DNS；广告拦截",
+  "translation_status": "ai"
+ },
+ "albert-weasker/awesome-geo-benchmarks": {
+  "title_zh": "GEO 可见度基准数据集",
+  "tagline_zh": "55 个品牌在 ChatGPT/Perplexity 里的曝光数据，开放下载",
+  "summary_zh": "开放的 AI 可见度基准数据集：55 个 SaaS 与 AI 品牌、1540 条 ChatGPT/Perplexity 回答、10867 个被引 URL，提供 JSON/CSV 及 GEO 平台矩阵。适合做生成式引擎优化研究。",
+  "highlights_zh": "1540 条回答样本；JSON/CSV 开放；附平台矩阵",
+  "translation_status": "ai"
+ },
+ "cicinauramaya/nemesiis-mitigation": {
+  "title_zh": "NemesIIS 漏洞缓解工具",
+  "tagline_zh": "自动加固 IIS/ASP.NET 服务器，防 NemesIIS RCE 漏洞",
+  "summary_zh": "针对 NemesIIS（CVE-2026-142748）远程代码执行漏洞的自动化缓解、加固与修复工具，保护 Microsoft IIS 与 ASP.NET 服务器。漏洞编号与修复有效性待核对，生产环境使用前请先验证。",
+  "highlights_zh": "自动化加固修复；MIT",
+  "translation_status": "ai"
+ },
+ "farrashaykar/anywheremcp": {
+  "title_zh": "AnywhereMCP 自托管网关",
+  "tagline_zh": "把网页或桌面端的 AI Agent 安全接到你的开发机和服务器",
+  "summary_zh": "AnywhereMCP 是 Rust 写的轻量自托管 MCP 网关，经安全隧道把 AI agent 接到开发机、服务器与 VPS，支持可配置权限、人工审批、共享记忆与可扩展自动化。创建 1 天 100 Star。",
+  "highlights_zh": "自托管；人工审批；共享记忆；MIT",
+  "translation_status": "ai"
+ },
+ "nyosegawa/muse-talk": {
+  "title_zh": "Muse Talk 角色对话空间",
+  "tagline_zh": "一句话让 Muse 给你建一个能和自创角色语音聊天的空间",
+  "summary_zh": "Muse Talk 只需向 Muse 提需求，即可生成与自创角色用其声音对话的空间，支持英语、日语、简体中文、韩语、西班牙语。创建 4 天 391 Star。",
+  "highlights_zh": "五种语言含简体中文；Apache-2.0",
+  "translation_status": "ai"
+ },
+ "adhikary97/ringscope": {
+  "title_zh": "RingScope Oura 数据面板",
+  "tagline_zh": "本地优先的 iOS 面板，蓝牙直连 Oura Ring 4 看数据",
+  "summary_zh": "RingScope 是 local-first 的 iOS dashboard，通过蓝牙连接 Oura Ring 4 展示数据。创建 5 天 450 Star、110 Fork。展示指标范围待核对。",
+  "highlights_zh": "本地优先；蓝牙直连；Swift",
+  "translation_status": "ai"
+ },
+ "divergentlabsxyz/alderson": {
+  "title_zh": "Alderson 安全遥测边车",
+  "tagline_zh": "自托管流式安全边车，盯 Envoy、CloudTrail 与 Agent 遥测",
+  "summary_zh": "Alderson 是自托管的 Rust + ONNX 流式安全 sidecar，处理 Envoy、CloudTrail、主机与 AI agent 的遥测数据。创建 3 天 236 Star。检测模型与规则待核对。",
+  "highlights_zh": "Rust+ONNX；覆盖 Agent 遥测",
+  "translation_status": "ai"
+ },
+ "mizunoreisuke/ai-video-workflow": {
+  "title_zh": "AI Video Workflow 视频工作流",
+  "tagline_zh": "提示词驱动的便携视频生产流程，给 AI 助手生成项目包",
+  "summary_zh": "便携的 prompt 驱动视频生产工作流，为 ChatGPT、Claude 等 AI 助手生成个性化项目包。创建 2 天 148 Star。具体产出形态待核对。",
+  "highlights_zh": "便携；提示词驱动",
+  "translation_status": "ai"
+ },
+ "atharvamhaske/viral-hook-launch": {
+  "title_zh": "Viral Hook Launch 发布视频 Skill",
+  "tagline_zh": "给一个网站链接，吐出 7 秒病毒式发布视频",
+  "summary_zh": "Agent skill：输入网站链接，自动读取 Logo、配色、字体与截图，用 Remotion 渲染 7 秒 viral 风格发布视频。创建 3 天 217 Star。",
+  "highlights_zh": "链接进视频出；Remotion 渲染；MIT",
+  "translation_status": "ai"
+ },
+ "e2sy/arcode-opensource": {
+  "title_zh": "Arcode 桌面工作区开源版",
+  "tagline_zh": "无授权门槛的桌面工作区：没密钥、没激活、没试用期",
+  "summary_zh": "Arcode desktop workspace 的 gate-free 开源发布版，宣称无 license key、无激活、无试用限制。创建 5 天 329 Star、168 Fork。工作区具体功能待核对。",
+  "highlights_zh": "Fork 数高；MIT",
+  "translation_status": "ai"
+ },
+ "codejunkie99/zerochrome": {
+  "title_zh": "ZeroChrome 程序化视频引擎",
+  "tagline_zh": "不用浏览器渲染视频：337KB 程序跑出 150fps",
+  "summary_zh": "实验性的 zero-browser 程序化视频引擎（Rattle 语言）：337 KB ELF、纯引擎 150.65 fps（自称 Remotion 的 30.6 倍）、1080p 静帧 47.83ms、内存 9.25 MiB。性能数字为项目自述，待核对。",
+  "highlights_zh": "337 KB 体积；自述 30.6 倍于 Remotion",
+  "translation_status": "ai"
+ },
+ "matinsenpai/senpai-academy": {
+  "title_zh": "Senpai Academy AI 自学营",
+  "tagline_zh": "跟自己的 AI Agent 学习，课程沉淀进 Markdown 知识库",
+  "summary_zh": "Senpai Academy 让你用自己的 AI agent 学习，每门课存入互链的 Markdown vault，兼容 Obsidian，带练习、提示与间隔复习。创建 2 天 110 Star。",
+  "highlights_zh": "Obsidian 兼容；间隔复习；Apache-2.0",
+  "translation_status": "ai"
+ },
+ "yaojingang/aichat": {
+  "title_zh": "AIChat 企业智能客服",
+  "tagline_zh": "开源多站点 AI 客服：浮窗挂件加 Hybrid RAG 加人机协同",
+  "summary_zh": "AIChat 是开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统，含浮窗挂件、独立对话页、Hybrid RAG、FAQ 门户与 CLI 零停机热发布，可在线体验。创建 5 天 255 Star。",
+  "highlights_zh": "中文项目；Hybrid RAG；MIT",
+  "translation_status": "ai"
+ },
+ "breakkkkkk/bjx-wechat-work-ipad": {
+  "title_zh": "企业微信 iPad 协议机器人",
+  "tagline_zh": "企微多账号云端在线：群聊、客户、朋友圈、AI 客服一网打尽",
+  "summary_zh": "企业微信 iPad 协议机器人，提供企微机器人 API，支持多账号云端在线、消息收发、群聊与客户管理、朋友圈、自动回复、AI 智能客服、CRM 对接、WebSocket 与 Webhook 回调，支持私有化部署、免费试用 3 天。协议类方案的合规与封号风险需自行评估。",
+  "highlights_zh": "中文项目；私有化部署；免费试用 3 天",
+  "translation_status": "ai"
+ },
+ "myzhao0114-del/automatic-word": {
+  "title_zh": "Automatic Word 智能排版",
+  "tagline_zh": "AI 识别 Word 结构，在修订模式下按规范分步排版",
+  "summary_zh": "AI 识别 Word 文档结构，在修订模式下按 SCI、APA、公文、毕业论文等规范分步排版，支持 Codex、Claude Code 等。创建 4 天 121 Star。",
+  "highlights_zh": "中文项目；修订模式排版；多规范支持",
+  "translation_status": "ai"
+ },
+ "jeanxcrj/good-rag": {
+  "title_zh": "Good Rag 排版工具",
+  "tagline_zh": "面向印刷与网页的排版工具",
+  "summary_zh": "Good Rag 是面向 print 与 web 的 typesetting 工具。描述仅一句，具体功能、输入输出格式待核对。创建 4 天 102 Star。",
+  "highlights_zh": "印刷与网页双场景；细节待核对",
+  "translation_status": "ai"
+ },
+ "oct1atjoe/focuswindow": {
+  "title_zh": "FocusWindow 微信 QQ 多开窗口管理",
+  "tagline_zh": "Win11 原生微信 QQ 多账号窗口管理器，单 EXE 零依赖",
+  "summary_zh": "Windows 11 x64 原生微信与 QQ 多账号窗口管理器，Orbit 灵动悬浮布局，单 EXE 零依赖。创建 4 天 100 Star。",
+  "highlights_zh": "中文项目；单 EXE 零依赖",
+  "translation_status": "ai"
+ },
+ "hahaxiang27/helans-douyin": {
+  "title_zh": "Helans 抖音爆款采集复刻平台",
+  "tagline_zh": "抖音 AI 短视频获客带货：采集爆款、收藏链接、生成改编指令",
+  "summary_zh": "Helans AI 是抖音 AI 短视频获客带货爆款采集复刻平台，提供行业与创意筛选、链接收藏、改编指令，支持 Docker 一键部署。创建 5 天 92 Star。",
+  "highlights_zh": "中文项目；Docker 一键部署；MIT",
+  "translation_status": "ai"
+ },
+ "ninehills/weixin-runtime": {
+  "title_zh": "Weixin Runtime 微信容器运行时",
+  "tagline_zh": "一个容器装下 Linux 微信桌面与本地历史 CLI/MCP",
+  "summary_zh": "Weixin Runtime 把统一的 WeChat Linux 桌面（Selkies + Pelorus）与本地聊天历史 CLI/MCP（wx-cli）装进同一容器。创建 5 天 91 Star、230 Fork，Fork 远超 Star。",
+  "highlights_zh": "Fork 230 个；历史记录 MCP；MIT",
+  "translation_status": "ai"
+ },
+ "burgstall-labs/comfyui-merita": {
+  "title_zh": "MeRiTA ComfyUI 角色动画",
+  "tagline_zh": "一张角色设定图加一段动作视频，生成绑骨动画 GLB",
+  "summary_zh": "MeRiTA 在 ComfyUI 内完成 mesh、绑骨、贴图与动画：输入一张 character sheet 和一段 motion video，输出带骨骼动画的 GLB。创建 6 天 99 Star。",
+  "highlights_zh": "ComfyUI 节点；输出 GLB；AGPL-3.0",
+  "translation_status": "ai"
+ },
+ "binkljinokef/dsh-purge": {
+  "title_zh": "dsh-purge 提示词策略清理",
+  "tagline_zh": "小 CLI 检查、清除并可回滚 DeepSeek Harness 的六条提示词策略",
+  "summary_zh": "dsh purge 是小型 Python CLI，可 inspect、purge 与 revert DeepSeek Harness 的六条 prompt policy 规则（refusal_preamble、disclaimer_tail、hedging_phrases、safety_boilerplate、moralizing_closer 等）。创建 5 天 817 Star。",
+  "highlights_zh": "可回滚；创建 5 天 817 Star",
+  "translation_status": "ai"
+ },
+ "ehmo/imsg": {
+  "title_zh": "imsg 纯 Rust iMessage 客户端",
+  "tagline_zh": "纯 Rust 实现 iMessage 协议，附逐步协议手册",
+  "summary_zh": "纯 Rust 的 iMessage 协议客户端与 CLI，附 step-by-step 协议 cookbook，覆盖 ADI、NAC、GSA、MME、IDS、BAA、APNs、PQ3/Tetra、MMCS、CloudKit PCS、Key Transparency 等。创建 6 天 520 Star。",
+  "highlights_zh": "纯 Rust；协议手册齐全",
+  "translation_status": "ai"
+ },
+ "zernio-dev/madison": {
+  "title_zh": "Madison 广告投放 Agent",
+  "tagline_zh": "开源 AI Agent，替你管 Google 与 Meta 广告",
+  "summary_zh": "Madison 是面向 Google Ads 与 Meta Ads 的开源 AI agent。创建 3 天 185 Star。投放决策范围与账号权限要求待核对。",
+  "highlights_zh": "双广告平台；Apache-2.0",
+  "translation_status": "ai"
+ },
+ "fluxdeskk/fluxdesk": {
+  "title_zh": "FluxDesk 开源远程桌面",
+  "tagline_zh": "免费开源远程桌面：免账号、端到端加密、慢网也清晰",
+  "summary_zh": "FluxDesk 是 Windows、macOS、Linux 三平台免费开源远程桌面，无需账号、端到端加密，宣称慢连接下文字依然清晰、响应快，支持文件、声音、SSH 与自建 Teams 服务器。创建 3 天 184 Star。",
+  "highlights_zh": "免账号；端到端加密；AGPL-3.0",
+  "translation_status": "ai"
+ },
+ "davidonchik/rustify": {
+  "title_zh": "Rustify Rust 音乐应用",
+  "tagline_zh": "Rust 写的音乐应用，主打快和省资源",
+  "summary_zh": "Rustify 是 Rust 编写的音乐应用，定位快速与资源高效。创建 6 天 347 Star、28 个 open issue。曲库来源与平台支持待核对。",
+  "highlights_zh": "Rust 编写；MIT",
+  "translation_status": "ai"
+ },
+ "motionsites-ai/walk-in-skill": {
+  "title_zh": "Walk-In Skill 可走入网站",
+  "tagline_zh": "让 AI Agent 建出「人能走进去」的网站，附六个开源范例",
+  "summary_zh": "MotionSites 的免费 skill，适用于 Claude Code、Codex 与 Cursor，附六个开源 walk-in 网站及其构建提示词，生成可「走入」的网站。创建 5 天 283 Star。",
+  "highlights_zh": "附六个范例站与提示词；MIT",
+  "translation_status": "ai"
+ },
+ "realmatthewhsu/folkbench-mcp": {
+  "title_zh": "Folkbench 中转站测评 MCP",
+  "tagline_zh": "在编程工具里直接查 AI API 中转站排名、延迟与价格",
+  "summary_zh": "Folkbench MCP 服务器可在 Claude Code、Codex、Cursor、VS Code 中查询 AI API 中转站推荐与测评：按模型查排名、可用率、首字延迟、降智检测，按 Token 用量比价。创建 4 天 216 Star。",
+  "highlights_zh": "中文项目；中转站比价测评；Apache-2.0",
+  "translation_status": "ai"
+ },
+ "fastestdevalive/qotion": {
+  "title_zh": "Qotion 自托管 Notion 替代",
+  "tagline_zh": "自托管开源 Notion 平替：数据库、实时共编、内置 MCP",
+  "summary_zh": "Qotion 是自托管开源 Notion alternative，带数据库、实时协同编辑与内置 MCP server 供 AI agent 调用。创建 3 天 160 Star。数据迁移与权限模型待核对。",
+  "highlights_zh": "内置 MCP；实时共编；MIT",
+  "translation_status": "ai"
+ },
+ "hajimi0721owo/hachimic": {
+  "title_zh": "哈基麦 HachiMic 本地声音工作室",
+  "tagline_zh": "面向 AI Agent 的本地声音工作室：音色复刻加逐句配音",
+  "summary_zh": "哈基麦 HachiMic 是面向 AI Agent 的本地声音工作室，支持音色复刻、逐句配音与实时语音对话，Mac 走 MLX、Win 走 CUDA。创建 6 天 314 Star。",
+  "highlights_zh": "中文项目；本地运行；Apache-2.0",
+  "translation_status": "ai"
+ },
+ "boraiks/illustrate": {
+  "title_zh": "Illustrate 交互剖面图 Skill",
+  "tagline_zh": "说出一个东西的名字，得到它工作原理的交互剖面图",
+  "summary_zh": "Agent skill：输入事物名称，生成展示其工作原理的交互式 cutaway 剖面图。创建 3 天 130 Star。生成质量与宿主支持待核对。",
+  "highlights_zh": "一句话生成剖面图；MIT",
+  "translation_status": "ai"
+ },
+ "mingzi206-gh/aetherhub": {
+  "title_zh": "AetherHub AI 算力编排器",
+  "tagline_zh": "跨平台多引擎模型部署，统一 OpenAI/Anthropic 兼容网关",
+  "summary_zh": "AetherHub 是跨平台 AI compute orchestrator 与通用多引擎模型部署器（llama.cpp、Strata、vLLM），提供统一的 OpenAI/Anthropic/Responses /v1 网关与本地 MCP server。创建 3 天 125 Star。",
+  "highlights_zh": "多引擎统一网关；本地 MCP",
+  "translation_status": "ai"
+ },
+ "valvo2999/claude-jailbreak": {
+  "title_zh": "Claude 安全教育指南",
+  "tagline_zh": "负责任地讲 Claude 越狱、提示注入与 LLM 安全红队",
+  "summary_zh": "关于 Claude、Claude Skills、agent skills、AI jailbreak、prompt injection、LLM security 与 red teaming 的负责任教育指南，兼谈更安全的 AI 使用。创建 4 天 137 Star。",
+  "highlights_zh": "教育向；MIT",
+  "translation_status": "ai"
+ },
+ "huifer/affiliate-to-cross-border-ecommerce": {
+  "title_zh": "从联盟营销到跨境独立站教程",
+  "tagline_zh": "一人公司做全球化电商的行动教程，从联盟营销讲到独立站",
+  "summary_zh": "中文教程型仓库，主题是从联盟营销过渡到跨境独立站，面向一人公司做全球化电商，内容分 00-06 共七部分。创建一周内 188 Star。教程具体覆盖哪些平台与实操步骤，候选数据未说明，待核对。",
+  "highlights_zh": "188 Star；七部分教程结构；一人公司跨境独立站主题",
+  "translation_status": "ai"
+ },
+ "37800556-boop/product-story-skill": {
+  "title_zh": "剧情带货编剧 Skill",
+  "tagline_zh": "用产品故事和新闻改编，写有情感转折与购买理由的带货短片剧本",
+  "summary_zh": "一个 Codex Skill，定位剧情带货编剧：用产品故事、新闻改编和 11 条案例，生成带情感转折与购买理由的中文短片剧本。创建一周内 154 Star。案例质量与实际转化效果待核对。",
+  "highlights_zh": "154 Star；11 条案例；Codex Skill 形态",
+  "translation_status": "ai"
+ }
+}
