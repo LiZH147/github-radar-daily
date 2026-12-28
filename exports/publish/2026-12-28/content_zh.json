@@ -1,0 +1,261 @@
+{
+  "yetone/alma": {
+    "title_zh": "Alma AI Agent 运行台",
+    "tagline_zh": "跨桌面与手机的 AI agent harness 与 herdr GUI 客户端",
+    "summary_zh": "Alma 是 AI agent harness，也是 herdr 的 GUI 客户端，覆盖 macOS、Windows、Linux、iPhone 和 Android。创建 4 天已 6,868 Star，具体 agent 接入方式待核对。",
+    "highlights_zh": "五平台；Go；MIT",
+    "translation_status": "ai"
+  },
+  "pingdotgg/t3os": {
+    "title_zh": "t3os Agent 操作系统",
+    "tagline_zh": "给你的 agents 用的操作系统，早期 alpha，作者提醒小心",
+    "summary_zh": "t3os 自称是给 agents 用的操作系统，作者直言做得粗糙、处于早期 alpha、请小心使用。创建 7 天 1,332 Star，实际能力边界待核对。",
+    "highlights_zh": "早期 alpha；Python；MIT",
+    "translation_status": "ai"
+  },
+  "realmatthewhsu/folkbench-mcp": {
+    "title_zh": "Folkbench 中转站测评 MCP",
+    "tagline_zh": "在编程助手里查 AI API 中转站排名、可用率与价格",
+    "summary_zh": "Folkbench MCP 服务器可在 Claude Code、Codex、Cursor 和 VS Code 中查询 GPT、Claude、Gemini 等中转站的推荐与测评，按模型看排名、可用率、首字延迟、降智检测记录，并按 Token 用量比价。创建 6 天 451 Star。",
+    "highlights_zh": "中转站比价；降智检测；Apache-2.0",
+    "translation_status": "ai"
+  },
+  "alisharjeell/buadive": {
+    "title_zh": "Buadive Windows 电脑操作 Agent",
+    "tagline_zh": "Rust 写的极速 Windows computer-use agent，可边说边改主意",
+    "summary_zh": "Buadive 是用 Rust 构建的 Windows 电脑操作 agent，主打极速，支持它工作时你开口说话、任务中途改变主意。创建 3 天 291 Star，许可证未标注，待核对。",
+    "highlights_zh": "Rust；语音打断；许可证待核对",
+    "translation_status": "ai"
+  },
+  "motionsites-ai/cinematic-scroll": {
+    "title_zh": "Cinematic Scroll 电影感滚动网站",
+    "tagline_zh": "免费 skill：让 AI agent 做随滚动播放的电影感网站",
+    "summary_zh": "Cinematic Scroll 是给 Claude Code、Codex 和 Cursor 的免费 skill，附十种滚动设计及其构建提示词，让 AI agent 做出随滚动播放的电影感网站。创建 3 天 386 Star。",
+    "highlights_zh": "十种滚动设计；附提示词；MIT",
+    "translation_status": "ai"
+  },
+  "aryan-techie/phonebox-dekko": {
+    "title_zh": "Dekko 旧手机触控面板",
+    "tagline_zh": "把旧 iPhone、iPad 或安卓手机变成电脑触控面板",
+    "summary_zh": "Dekko 是 PhoneBox 的插件，把 iPhone、iPad 或 Android 手机变成 Mac、Windows 或 Linux 电脑的触控面板，免费、无需账号。创建 5 天 223 Star，连接方式待核对。",
+    "highlights_zh": "旧手机再利用；免账号；MIT",
+    "translation_status": "ai"
+  },
+  "atharvamhaske/viral-hook-launch": {
+    "title_zh": "Viral Hook Launch 上线视频 Skill",
+    "tagline_zh": "输入一个网站链接，输出 7 秒上线视频",
+    "summary_zh": "Viral Hook Launch 是 agent skill：输入网站链接，读取其 logo、配色、字体和截图，生成 7 秒上线视频。创建 5 天 352 Star，成片质量待核对。",
+    "highlights_zh": "链接转视频；读取品牌元素；MIT",
+    "translation_status": "ai"
+  },
+  "itiscuthnotcup/genealogy-agent-skills": {
+    "title_zh": "Genealogy Agent Skills 家谱研究",
+    "tagline_zh": "用一手史料做深度家谱研究的 agent skills 与 CLI",
+    "summary_zh": "这套 Apache-2.0 的 AI agent skills 与标准库 CLI 面向深度一手史料家谱研究，覆盖美国 1950 年人口普查 OCR、意大利南部国家档案、Ulster-Scots/PRONI、姓氏逆向推导与 GPS 研究。创建 3 天 117 Star。",
+    "highlights_zh": "一手史料；OCR；Apache-2.0",
+    "translation_status": "ai"
+  },
+  "albert-weasker/awesome-geo-benchmarks": {
+    "title_zh": "Awesome GEO Benchmarks 数据集",
+    "tagline_zh": "开放 AI 可见度基准：55 个品牌、1,540 条问答",
+    "summary_zh": "Awesome GEO Benchmarks 是开放的 AI 可见度基准数据集，含 55 个 SaaS 与 AI 品牌、1,540 条 ChatGPT/Perplexity 回答、10,867 个被引 URL（JSON/CSV），另附 GEO 平台矩阵。创建 5 天 395 Star，许可证待核对。",
+    "highlights_zh": "JSON/CSV；平台矩阵；许可证待核对",
+    "translation_status": "ai"
+  },
+  "0xkernveil/blooddb": {
+    "title_zh": "BloodDB 本地数据版本库",
+    "tagline_zh": "给本地数据与 AI agent 记忆用的 Git 式单文件数据库",
+    "summary_zh": "BloodDB 是面向本地数据与 AI agent 记忆的单文件版本化数据库，支持分支、三方合并、精确 SIMD 向量搜索与 WASM，用 Blood 构建。创建 5 天 130 Star。",
+    "highlights_zh": "分支与三方合并；向量搜索；MIT",
+    "translation_status": "ai"
+  },
+  "8toy/antigravity-skills": {
+    "title_zh": "Antigravity Skills 创作技能包",
+    "tagline_zh": "42 个 AI agent skills 加 3 个 Rust CLI，告别重写提示词",
+    "summary_zh": "Antigravity Skills 含 42 个 AI agent skills，覆盖 100 种电影风格、文档、16 种动画、Instagram 与 YouTube，另附 3 个 Rust CLI。创建 3 天 100 Star。",
+    "highlights_zh": "42 个 skills；Rust CLI；MIT",
+    "translation_status": "ai"
+  },
+  "greencorefast/gpt-researcher": {
+    "title_zh": "GPT Researcher 深度研究工具",
+    "tagline_zh": "多步联网搜索，汇编成带引用的研究报告",
+    "summary_zh": "GPT Researcher 是 AI 研究工具，执行多步网络搜索并把发现汇编成带引用的报告。创建 6 天 441 Star，许可证待核对。",
+    "highlights_zh": "多步搜索；带引用报告；许可证待核对",
+    "translation_status": "ai"
+  },
+  "hajimi183/exercise": {
+    "title_zh": "Exercise 电商 Agent",
+    "tagline_zh": "一个电商 agent，细节待核对",
+    "summary_zh": "仓库描述只有「一个电商agent」，创建 6 天 90 Star。功能、接入平台与许可证均待核对。",
+    "highlights_zh": "电商 agent；细节待核对",
+    "translation_status": "ai"
+  },
+  "huifer/affiliate-to-cross-border-ecommerce": {
+    "title_zh": "从联盟营销到跨境独立站教程",
+    "tagline_zh": "一人公司全球化电商行动教程（00-06）",
+    "summary_zh": "这是一套从联盟营销到跨境独立站的教程，定位一人公司全球化电商行动指南，编号 00-06。创建 8 天 188 Star，许可证待核对。",
+    "highlights_zh": "一人公司；跨境独立站；许可证待核对",
+    "translation_status": "ai"
+  },
+  "37800556-boop/product-story-skill": {
+    "title_zh": "剧情带货编剧 Skill",
+    "tagline_zh": "用产品故事与 11 条案例写中文带货短片剧本",
+    "summary_zh": "剧情带货编剧是 Codex Skill，用产品故事、新闻改编和 11 条案例，写出有情感转折与购买理由的中文短片剧本。创建 8 天 154 Star。",
+    "highlights_zh": "Codex Skill；11 条案例；MIT",
+    "translation_status": "ai"
+  },
+  "hahaxiang27/helans-douyin": {
+    "title_zh": "Helans AI 抖音带货平台",
+    "tagline_zh": "抖音 AI 短视频获客带货爆款采集复刻平台",
+    "summary_zh": "Helans AI 是抖音 AI 短视频获客带货的爆款采集复刻平台，支持行业与创意筛选、链接收藏、改编指令，Docker 一键部署。创建 7 天 96 Star，合规边界待核对。",
+    "highlights_zh": "爆款采集复刻；Docker 部署；MIT",
+    "translation_status": "ai"
+  },
+  "paipiange2/ai-minigame-publisher": {
+    "title_zh": "AI 小游戏多平台发布 Skill",
+    "tagline_zh": "一键发布 AI 小游戏到 13 个平台的 agent skill",
+    "summary_zh": "AI Minigame Publisher 是 agent skill，覆盖抖音、Bilibili Toy、TapTap、小红书、YouTube Playables、Roblox 等 13 个平台，一键多平台发布 AI 小游戏。创建 2 天 141 Star，各平台审核要求待核对。",
+    "highlights_zh": "13 个平台；一键发布；MIT",
+    "translation_status": "ai"
+  },
+  "mcncarl/reed": {
+    "title_zh": "Reed 本地聊天记录查询",
+    "tagline_zh": "本地只读查询微信、飞书、Gmail 等授权快照",
+    "summary_zh": "Reed 支持本地、只读地查询已授权的微信、企业微信、QQ、飞书、Lark、Gmail 与 AI 对话快照。创建 2 天 105 Star，授权与隐私边界、许可证待核对。",
+    "highlights_zh": "本地只读；多平台快照；许可证待核对",
+    "translation_status": "ai"
+  },
+  "codejunkie99/zerochrome": {
+    "title_zh": "ZeroChrome 零浏览器视频引擎",
+    "tagline_zh": "337 KB ELF 的实验性程序化视频引擎",
+    "summary_zh": "ZeroChrome 是用 Rattle 写的实验性零浏览器程序化视频引擎，宣称 337 KB ELF、纯引擎 150.65 fps（Remotion 的 30.6 倍）、1080p 静帧 47.83 ms、内存 9.25 MiB。创建 8 天 392 Star，数据待核对。",
+    "highlights_zh": "337 KB；高帧率宣称；许可证待核对",
+    "translation_status": "ai"
+  },
+  "breakkkkkk/bjx-wechat-work-ipad": {
+    "title_zh": "企业微信 iPad 协议机器人",
+    "tagline_zh": "企微机器人 API：多账号、群聊、CRM 与 AI 客服",
+    "summary_zh": "这是企业微信 iPad 协议机器人，提供企微机器人 API，支持多账号云端在线、消息收发、群聊与客户管理、朋友圈、自动回复、AI 智能客服、CRM 对接、WebSocket 与 Webhook 回调，可私有化部署、免费试用 3 天。创建 6 天 317 Star，合规与许可证待核对。",
+    "highlights_zh": "多账号在线；CRM 对接；私有化部署",
+    "translation_status": "ai"
+  },
+  "matinsenpai/senpai-academy": {
+    "title_zh": "Senpai Academy AI 自学营",
+    "tagline_zh": "跟自己的 AI Agent 学习，课程沉淀进 Markdown 知识库",
+    "summary_zh": "Senpai Academy 让你用自己的 AI agent 学习，并把每门课存进互链的 Markdown vault，兼容 Obsidian，带练习、提示和间隔复习。创建 4 天 203 Star，课程生成质量待核对。",
+    "highlights_zh": "Obsidian 兼容；间隔复习；Apache-2.0",
+    "translation_status": "ai"
+  },
+  "ninehills/weixin-runtime": {
+    "title_zh": "Weixin Runtime 微信容器",
+    "tagline_zh": "一个容器里跑微信 Linux 桌面加本地历史 CLI/MCP",
+    "summary_zh": "Weixin Runtime 把统一的微信 Linux 桌面（Selkies + Pelorus）与本地历史 CLI/MCP（wx-cli）装进一个容器。创建 7 天 91 Star，账号合规边界待核对。",
+    "highlights_zh": "单容器；wx-cli MCP；MIT",
+    "translation_status": "ai"
+  },
+  "myzhao0114-del/automatic-word": {
+    "title_zh": "Automatic Word 智能排版",
+    "tagline_zh": "AI 识别 Word 结构，在修订模式下按规范分步排版",
+    "summary_zh": "Automatic Word 用 AI 识别 Word 文档结构，在修订模式下按 SCI、APA、公文、毕业论文等规范分步排版，支持 Codex、Claude Code 等。创建 6 天 135 Star，许可证待核对。",
+    "highlights_zh": "修订模式排版；多规范；许可证待核对",
+    "translation_status": "ai"
+  },
+  "jeanxcrj/good-rag": {
+    "title_zh": "Good Rag 排版工具",
+    "tagline_zh": "面向印刷与网页的排版工具，细节待核对",
+    "summary_zh": "Good Rag 是面向印刷和网页的排版工具，创建 6 天 109 Star。功能细节与许可证待核对。",
+    "highlights_zh": "印刷与网页；细节待核对",
+    "translation_status": "ai"
+  },
+  "oct1atjoe/focuswindow": {
+    "title_zh": "FocusWindow 微信 QQ 多开窗口管理",
+    "tagline_zh": "Windows 11 原生微信与 QQ 多账号窗口管理器",
+    "summary_zh": "FocusWindow 是 Windows 11 x64 原生微信与 QQ 多账号窗口管理器，带 Orbit 灵动悬浮布局，单 EXE、零依赖。创建 6 天 105 Star，许可证待核对。",
+    "highlights_zh": "单 EXE 零依赖；悬浮布局；许可证待核对",
+    "translation_status": "ai"
+  },
+  "fursonek/smooth": {
+    "title_zh": "Smooth Windows 11 Rust 桌面壳",
+    "tagline_zh": "Rust 写的任务栏、主面板、开始菜单与窗口切换器",
+    "summary_zh": "Smooth 是用 Rust 为 Windows 11 写的桌面组件，包含任务栏（bar）、主面板、开始菜单与窗口切换器。创建 4 天已 8,695 Star，稳定性待核对。",
+    "highlights_zh": "Rust；GPL-3.0；高热度",
+    "translation_status": "ai"
+  },
+  "everettjf/pocketnt": {
+    "title_zh": "PocketNT 安卓跑 Windows ARM 程序",
+    "tagline_zh": "用户态 NT 内核：在安卓上原生运行 Windows ARM64 程序",
+    "summary_zh": "PocketNT 是用户态 NT 内核，让 Windows ARM64 程序在 Android 上原生运行，宣称不用虚拟机、无翻译、无 JIT。创建 2 天 1,268 Star，兼容范围待核对。",
+    "highlights_zh": "无虚拟机；无 JIT；GPL-3.0",
+    "translation_status": "ai"
+  },
+  "angelydapeely56/mystify": {
+    "title_zh": "Mystify Spotify 桌面客户端",
+    "tagline_zh": "Rust 写的独立 Spotify Windows 客户端，可做主题",
+    "summary_zh": "Mystify 是用 Rust 构建的独立 Spotify Windows 桌面客户端，可自定义侧边栏、创建主题、跟随同步歌词，并支持撤销的播放队列管理。创建 4 天 453 Star。",
+    "highlights_zh": "主题自定义；同步歌词；MIT",
+    "translation_status": "ai"
+  },
+  "binkljinokef/dsh-purge": {
+    "title_zh": "dsh-purge 提示词策略清理",
+    "tagline_zh": "检查、清除并可还原 DeepSeek Harness 六条提示词策略",
+    "summary_zh": "dsh-purge 是小型 Python CLI，检查、清除并可还原 DeepSeek Harness 的六条提示词策略规则，包括 refusal_preamble、disclaimer_tail、hedging_phrases、safety_boilerplate、moralizing_closer 等。创建 7 天 817 Star，许可证待核对。",
+    "highlights_zh": "可还原；Python CLI；许可证待核对",
+    "translation_status": "ai"
+  },
+  "freeserverslow445/fleet-ai": {
+    "title_zh": "Fleet AI 车队无人机调度台",
+    "tagline_zh": "单一控制台追踪调度车辆与无人机混合编队",
+    "summary_zh": "Fleet AI 在单一运营控制台中追踪并调度车辆与无人机的混合编队。创建 6 天 440 Star，实际接入方式与许可证待核对。",
+    "highlights_zh": "混合编队调度；Rust；许可证待核对",
+    "translation_status": "ai"
+  },
+  "oy-ai/konyok": {
+    "title_zh": "Konyok 苹果芯片本地推理引擎",
+    "tagline_zh": "Rust 本地 LLM 推理引擎，宣称 64 并发下超 llama.cpp 两倍",
+    "summary_zh": "Konyok 是面向 Apple 芯片 Mac 的 Rust 本地 LLM 推理引擎，宣称 64 路并行请求下速度超过 llama.cpp 两倍，带 OpenAI 兼容服务器、GGUF、连续批处理与 MTP。创建 6 天 188 Star，性能数据待核对。",
+    "highlights_zh": "OpenAI 兼容；GGUF；Apache-2.0",
+    "translation_status": "ai"
+  },
+  "fluxdeskk/fluxdesk": {
+    "title_zh": "FluxDesk 开源远程桌面",
+    "tagline_zh": "免费开源远程桌面：免账号、端到端加密、慢网也清晰",
+    "summary_zh": "FluxDesk 是免费开源的远程桌面，支持 Windows、macOS 和 Linux，无需账号、端到端加密，宣称慢连接下文字也锐利、响应也快，带文件、声音、SSH 和可自建的 Teams 服务器。创建 5 天 304 Star。",
+    "highlights_zh": "免账号；端到端加密；AGPL-3.0",
+    "translation_status": "ai"
+  },
+  "badgujarkunal93-blip/rustpdf": {
+    "title_zh": "RustPDF 离线 PDF 工具箱",
+    "tagline_zh": "30 个离线 PDF 工具，Windows 与 Linux 本地处理",
+    "summary_zh": "RustPDF 是用 Rust 构建的 30 个离线 PDF 工具，支持 Windows 和 Linux，可在本地预览、重排、合并、压缩与转换 PDF。创建 6 天 151 Star。",
+    "highlights_zh": "30 个工具；完全离线；MIT",
+    "translation_status": "ai"
+  },
+  "isthisben/clot": {
+    "title_zh": "Clot 极小 macOS 录屏+MCP",
+    "tagline_zh": "350KB 的原生 macOS 录屏工具，还自带 MCP 服务器",
+    "summary_zh": "Clot 是仅 350 KB 的原生 macOS 屏幕录制器，同时是 MCP server，用 Blood 与 Objective-C 编写。创建 3 天 137 Star，录制格式与权限要求待核对。",
+    "highlights_zh": "仅 350 KB；内置 MCP；MIT",
+    "translation_status": "ai"
+  },
+  "nyosegawa/muse-talk": {
+    "title_zh": "Muse Talk 角色对话空间",
+    "tagline_zh": "跟 Muse 说一声，就有能用自己角色和声音聊天的空间",
+    "summary_zh": "Muse Talk 让你只需向 Muse 提出请求，就能得到一个用自己的角色与声音对话的空间，支持英语、日语、简体中文、韩语与西班牙语。创建 6 天 435 Star。",
+    "highlights_zh": "五种语言；角色与声音；Apache-2.0",
+    "translation_status": "ai"
+  },
+  "e2sy/arcode-opensource": {
+    "title_zh": "Arcode 桌面工作区开源版",
+    "tagline_zh": "无门槛开源发布：无许可证密钥、无激活、无试用",
+    "summary_zh": "Arcode 是桌面工作区，此为无门槛的开源发布版，宣称无许可证密钥、无激活、无试用限制。创建 7 天 329 Star，具体功能待核对。",
+    "highlights_zh": "免激活；MIT；功能待核对",
+    "translation_status": "ai"
+  },
+  "fastestdevalive/qotion": {
+    "title_zh": "Qotion 自托管 Notion 替代",
+    "tagline_zh": "自托管开源 Notion 替代，带数据库、实时协作与 MCP",
+    "summary_zh": "Qotion 是自托管的开源 Notion 替代品，带数据库、实时共同编辑，以及为 AI agents 内置的 MCP 服务器。创建 5 天 218 Star。",
+    "highlights_zh": "自托管；实时协作；MIT",
+    "translation_status": "ai"
+  }
+}

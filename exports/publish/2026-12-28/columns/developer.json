@@ -1,0 +1,1275 @@
+{
+  "preset": "developer",
+  "column": "开发者与 Agent 生态",
+  "description": "编程助手、工具协议、测试与本地推理",
+  "date": "2026-12-28",
+  "scan": {
+    "mode": "newstars",
+    "status": "success",
+    "repos_updated": 687,
+    "created_after": "2026-12-21",
+    "min_stars": 90,
+    "warnings": []
+  },
+  "items": [
+    {
+      "full_name": "fursonek/smooth",
+      "display_name": "fursonek/smooth",
+      "html_url": "https://github.com/fursonek/smooth",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "language": "Rust",
+      "created_at": "2026-12-24T22:29:12Z",
+      "stars_total": 8695,
+      "stars_1d": 2489,
+      "stars_7d": null,
+      "forks": 917,
+      "open_issues": 1002,
+      "size": 5076,
+      "homepage": null,
+      "license_spdx": "GPL-3.0",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T19:38:29Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 8,695 星，日增 2,489，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 8,695 星，日增 2,489，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 4,
+      "stars_velocity": 2489,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "4 天前新建",
+        "今日 +2489 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "everettjf/pocketnt",
+      "display_name": "everettjf/PocketNT",
+      "html_url": "https://github.com/everettjf/PocketNT",
+      "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
+      "language": "C++",
+      "created_at": "2026-12-26T01:02:34Z",
+      "stars_total": 1268,
+      "stars_1d": 696,
+      "stars_7d": null,
+      "forks": 88,
+      "open_issues": 90,
+      "size": 4373,
+      "homepage": "https://pocketnt.com",
+      "license_spdx": "GPL-3.0",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T23:44:50Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 1,268 星，日增 696，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 1,268 星，日增 696，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 2,
+      "stars_velocity": 696,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "2 天前新建",
+        "今日 +696 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "angelydapeely56/mystify",
+      "display_name": "Angelydapeely56/Mystify",
+      "html_url": "https://github.com/Angelydapeely56/Mystify",
+      "description": "Mystify is an independent Spotify desktop client for Windows, built in Rust. Customize the sidebar, create themes, follow synced lyrics, and manage your queue with undo.",
+      "language": "Rust",
+      "created_at": "2026-12-24T15:17:01Z",
+      "stars_total": 453,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 38,
+      "open_issues": 4,
+      "size": 21848,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 21,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T21:47:20Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 453 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 4,
+      "stars_velocity": 113.2,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "4 天前新建"
+      ]
+    },
+    {
+      "full_name": "binkljinokef/dsh-purge",
+      "display_name": "binkljinokef/dsh-purge",
+      "html_url": "https://github.com/binkljinokef/dsh-purge",
+      "description": "dsh purge is a small Python CLI that inspects, purges and reverts six DeepSeek Harness prompt policy rules — refusal_preamble, disclaimer_tail, hedging_phrases, safety_boilerplate, moralizing_closer a",
+      "language": "Python",
+      "created_at": "2026-12-21T22:17:21Z",
+      "stars_total": 817,
+      "stars_1d": 0,
+      "stars_7d": null,
+      "forks": 12,
+      "open_issues": 0,
+      "size": 39,
+      "homepage": "https://binkljinokef.github.io/dsh-purge/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 16,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "dsh purge is a small Python CLI that inspects, purges and reverts six DeepSeek Harness prompt policy rules — refusal_preamble, disclaimer_ta",
+      "target_audience": "适用人群待核对",
+      "input_output": "输入与输出待核对",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "先核对官方示例，再准备脱敏样本",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-25T19:49:33Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 3 天前更新",
+      "reasons": [
+        "Python / 脚本。找到 Python 线索，需核对安装步骤",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 0,
+          "max": 25,
+          "reason": "没有找到赛道关键词"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 817 星，日增 0，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-25，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "未分类",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 7,
+      "stars_velocity": 116.7,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "7 天前新建",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "freeserverslow445/fleet-ai",
+      "display_name": "FreeServerSlow445/fleet-ai",
+      "html_url": "https://github.com/FreeServerSlow445/fleet-ai",
+      "description": "Tracks and dispatches mixed fleets of vehicles and drones from a single operations console in Fleet AI.",
+      "language": "Rust",
+      "created_at": "2026-12-22T22:56:35Z",
+      "stars_total": 440,
+      "stars_1d": 35,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1302,
+      "homepage": "https://freeserverslow445.github.io/fleet-ai/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 26,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-24T14:15:49Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 4 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 440 星，日增 35，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 440 星，日增 35，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-24，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 35,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +35 Star"
+      ]
+    },
+    {
+      "full_name": "oy-ai/konyok",
+      "display_name": "oy-ai/konyok",
+      "html_url": "https://github.com/oy-ai/konyok",
+      "description": "Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GGUF, continuous batching, MTP.",
+      "language": "Rust",
+      "created_at": "2026-12-22T11:17:45Z",
+      "stars_total": 188,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 1,
+      "open_issues": 1,
+      "size": 17631,
+      "homepage": "https://oy-ai.dev/",
+      "license_spdx": "Apache-2.0",
+      "score_total": 21,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「local llm」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 Apache-2.0，商用需核对条款。核对费用或硬件要求「GPU」",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T21:21:07Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「local llm」，匹配本地部署与成本优化",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「local llm」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 188 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 Apache-2.0，商用需核对条款。核对费用或硬件要求「GPU」"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 31.3,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建"
+      ]
+    },
+    {
+      "full_name": "fluxdeskk/fluxdesk",
+      "display_name": "Fluxdeskk/FluxDesk",
+      "html_url": "https://github.com/Fluxdeskk/FluxDesk",
+      "description": "Free, open-source remote desktop for Windows, macOS and Linux. No account needed, encrypted end to end. Sharp text and quick response even on slow connections, with files, sound, SSH and a Teams server you run yourself.",
+      "language": "C++",
+      "created_at": "2026-12-23T04:54:36Z",
+      "stars_total": 304,
+      "stars_1d": 51,
+      "stars_7d": null,
+      "forks": 39,
+      "open_issues": 2,
+      "size": 19815,
+      "homepage": "https://fluxdeskk.github.io",
+      "license_spdx": "AGPL-3.0",
+      "score_total": 68,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 AGPL-3.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T23:36:40Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server、computer use」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server、computer use」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 304 星，日增 51，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 AGPL-3.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 5,
+      "stars_velocity": 51,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +51 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "badgujarkunal93-blip/rustpdf",
+      "display_name": "badgujarkunal93-blip/rustpdf",
+      "html_url": "https://github.com/badgujarkunal93-blip/rustpdf",
+      "description": "30 offline PDF tools for Windows and Linux, built in Rust. Preview, reorder, merge, compress and convert PDFs locally.",
+      "language": "Rust",
+      "created_at": "2026-12-22T07:55:59Z",
+      "stars_total": 151,
+      "stars_1d": 28,
+      "stars_7d": null,
+      "forks": 10,
+      "open_issues": 6,
+      "size": 75378,
+      "homepage": "https://badgujarkunal93-blip.github.io/rustpdf/",
+      "license_spdx": "MIT",
+      "score_total": 77,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "数据分析与办公自动化方向，命中「pdf」，建议验证「表格或单据 → 可复核的数据」",
+      "target_audience": "办公与数据分析人员",
+      "input_output": "建议验证「表格或单据 → 可复核的数据」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 10 行脱敏订单和一张模拟单据核对行数与合计",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T05:26:24Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「pdf」，匹配数据分析与办公自动化",
+        "Skill / 桌面端。发现桌面应用说明"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「pdf」，匹配数据分析与办公自动化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「pdf」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 151 星，日增 28，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "数据分析与办公自动化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 28,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +28 Star"
+      ]
+    },
+    {
+      "full_name": "isthisben/clot",
+      "display_name": "isthisben/clot",
+      "html_url": "https://github.com/isthisben/clot",
+      "description": "350 KB native macOS screen recorder + MCP server in Blood & Objective-C",
+      "language": "Objective-C",
+      "created_at": "2026-12-25T13:46:32Z",
+      "stars_total": 137,
+      "stars_1d": 36,
+      "stars_7d": null,
+      "forks": 8,
+      "open_issues": 2,
+      "size": 1927,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 72,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T10:23:45Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 137 星，日增 36，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 3,
+      "stars_velocity": 36,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "3 天前新建",
+        "今日 +36 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "nyosegawa/muse-talk",
+      "display_name": "nyosegawa/muse-talk",
+      "html_url": "https://github.com/nyosegawa/muse-talk",
+      "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+      "language": "TypeScript",
+      "created_at": "2026-12-22T10:28:22Z",
+      "stars_total": 435,
+      "stars_1d": 27,
+      "stars_7d": null,
+      "forks": 43,
+      "open_issues": 0,
+      "size": 2271,
+      "homepage": "https://nyosegawa.com/en/posts/muse-talk/",
+      "license_spdx": "Apache-2.0",
+      "score_total": 60,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-23T15:14:28Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 5 天前更新",
+      "reasons": [
+        "仓库信息提到「agent skills、ai agent」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「agent skills、ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Skills」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 435 星，日增 27，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-23，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 27,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +27 Star"
+      ]
+    },
+    {
+      "full_name": "e2sy/arcode-opensource",
+      "display_name": "e2sy/arcode-opensource",
+      "html_url": "https://github.com/e2sy/arcode-opensource",
+      "description": "Arcode desktop workspace - gate-free open-source release. No license key, no activation, no trial.",
+      "language": "JavaScript",
+      "created_at": "2026-12-21T05:03:00Z",
+      "stars_total": 329,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 168,
+      "open_issues": 5,
+      "size": 102042,
+      "homepage": "https://youtu.be/Pnupl3UImAg",
+      "license_spdx": "MIT",
+      "score_total": 33,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T04:55:44Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 329 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 7,
+      "stars_velocity": 47.0,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "7 天前新建",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "fastestdevalive/qotion",
+      "display_name": "fastestdevalive/qotion",
+      "html_url": "https://github.com/fastestdevalive/qotion",
+      "description": "Self-hosted, open-source Notion alternative with databases, live co-editing and a built-in MCP server for AI agents",
+      "language": "TypeScript",
+      "created_at": "2026-12-23T18:37:00Z",
+      "stars_total": 218,
+      "stars_1d": 34,
+      "stars_7d": null,
+      "forks": 45,
+      "open_issues": 3,
+      "size": 4994,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 68,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T01:32:05Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 218 星，日增 34，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 5,
+      "stars_velocity": 34,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +34 Star",
+        "连续上榜 1 天"
+      ]
+    }
+  ]
+}
