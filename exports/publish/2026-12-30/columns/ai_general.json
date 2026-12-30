@@ -1,0 +1,1283 @@
+{
+  "preset": "ai_general",
+  "column": "全能 AI 与效率工具",
+  "description": "文档、表格、智能助手与自动化",
+  "date": "2026-12-30",
+  "scan": {
+    "mode": "newstars",
+    "status": "success",
+    "repos_updated": 600,
+    "created_after": "2026-12-23",
+    "min_stars": 90,
+    "warnings": []
+  },
+  "items": [
+    {
+      "full_name": "andrew-babo/gflow4ai",
+      "display_name": "andrew-babo/gflow4ai",
+      "html_url": "https://github.com/andrew-babo/gflow4ai",
+      "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+      "language": "TypeScript",
+      "created_at": "2026-12-29T09:47:29Z",
+      "stars_total": 2064,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 40,
+      "open_issues": 0,
+      "size": 13025,
+      "homepage": "https://gflow4ai.andrewbabo.com",
+      "license_spdx": "MIT",
+      "score_total": 62,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T10:59:01Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server」，匹配智能助手与工具",
+        "Skill / 桌面端。发现桌面应用说明"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 2,
+          "max": 10,
+          "reason": "共 2,064 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 1,
+      "stars_velocity": 2064.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "1 天前新建"
+      ]
+    },
+    {
+      "full_name": "abedelez/assemblium",
+      "display_name": "abedelez/assemblium",
+      "html_url": "https://github.com/abedelez/assemblium",
+      "description": "A full modern web & AI-agent browser in < 1 MB of pure x86-64 NASM assembly (0 libc, 0 external libs): PQ TLS 1.3 + HTTP/3, H.264 Main/AAC-LC/MSE, Shadow DOM, Set-of-Mark, 10-tool MCP, Playwright CDP, DOOM & WebGPU AVX2 JIT — Linux, Windows & macOS.",
+      "language": "Assembly",
+      "created_at": "2026-12-27T20:51:02Z",
+      "stars_total": 403,
+      "stars_1d": 313,
+      "stars_7d": null,
+      "forks": 17,
+      "open_issues": 55,
+      "size": 54467,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 26,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "智能助手与工具方向，命中「ai agent」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "降权 30 分。compiler。许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-28T23:09:00Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「ai agent」，匹配智能助手与工具",
+        "共 403 星，日增 313，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 403 星，日增 313，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-28，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 3,
+      "stars_velocity": 313,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "3 天前新建",
+        "今日 +313 Star"
+      ]
+    },
+    {
+      "full_name": "alisharjeell/buadive",
+      "display_name": "AliSharjeell/BUADive",
+      "html_url": "https://github.com/AliSharjeell/BUADive",
+      "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "language": "Rust",
+      "created_at": "2026-12-25T15:26:17Z",
+      "stars_total": 989,
+      "stars_1d": 376,
+      "stars_7d": null,
+      "forks": 154,
+      "open_issues": 15,
+      "size": 23732,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 54,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "智能助手与工具方向，命中「computer use」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T23:44:34Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「computer use、ai agent」，匹配智能助手与工具",
+        "共 989 星，日增 376，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「computer use、ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 4,
+          "max": 10,
+          "reason": "可核对的组合线索「automation」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 989 星，日增 376，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 5,
+      "stars_velocity": 376,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +376 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "yetone/alma",
+      "display_name": "yetone/alma",
+      "html_url": "https://github.com/yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "language": "Go",
+      "created_at": "2026-12-24T12:09:19Z",
+      "stars_total": 8034,
+      "stars_1d": 369,
+      "stars_7d": null,
+      "forks": 1266,
+      "open_issues": 1080,
+      "size": 411652,
+      "homepage": "https://alma.now",
+      "license_spdx": "MIT",
+      "score_total": 50,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "智能助手与工具方向，命中「ai agent」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T21:33:59Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「ai agent」，匹配智能助手与工具",
+        "共 8,034 星，日增 369，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 8,034 星，日增 369，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 6,
+      "stars_velocity": 369,
+      "streak_days": 4,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +369 Star",
+        "连续上榜 4 天"
+      ]
+    },
+    {
+      "full_name": "frankchu91/elemental-agent-skills",
+      "display_name": "frankchu91/elemental-agent-skills",
+      "html_url": "https://github.com/frankchu91/elemental-agent-skills",
+      "description": "The 3 elemental agent skills: design-principles, project-goals, empirical-research — one closed loop for autonomous agents. Claude Code / Codex compatible.",
+      "language": "Python",
+      "created_at": "2026-12-29T00:56:22Z",
+      "stars_total": 99,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 19,
+      "open_issues": 1,
+      "size": 117,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 64,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「agent skills」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T21:32:34Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「agent skills」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「agent skills」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skills」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 99 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 1,
+      "stars_velocity": 99.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "1 天前新建"
+      ]
+    },
+    {
+      "full_name": "keven-crick/hardwire",
+      "display_name": "Keven-Crick/hardwire",
+      "html_url": "https://github.com/Keven-Crick/hardwire",
+      "description": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual or real boards, and generates printable cases.",
+      "language": "JavaScript",
+      "created_at": "2026-12-29T05:40:04Z",
+      "stars_total": 95,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 9,
+      "open_issues": 0,
+      "size": 12587,
+      "homepage": "https://kevencrick.com/p/hardwire/",
+      "license_spdx": "MIT",
+      "score_total": 56,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "智能助手与工具方向，命中「ai agent」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T00:00:32Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 今天活跃",
+      "reasons": [
+        "仓库信息提到「ai agent」，匹配智能助手与工具",
+        "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 95 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 1,
+      "stars_velocity": 95.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "1 天前新建",
+        "今日提交"
+      ]
+    },
+    {
+      "full_name": "lusor-ai/phone-cli",
+      "display_name": "lusor-ai/phone-cli",
+      "html_url": "https://github.com/lusor-ai/phone-cli",
+      "description": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
+      "language": "Rust",
+      "created_at": "2026-12-25T19:42:26Z",
+      "stars_total": 181,
+      "stars_1d": 88,
+      "stars_7d": null,
+      "forks": 17,
+      "open_issues": 11,
+      "size": 3168,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 72,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T18:04:09Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server、computer use、ai agent」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server、computer use、ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、MCP、automation」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 181 星，日增 88，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 5,
+      "stars_velocity": 88,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +88 Star"
+      ]
+    },
+    {
+      "full_name": "sherwinvishesh/bungee",
+      "display_name": "sherwinvishesh/bungee",
+      "html_url": "https://github.com/sherwinvishesh/bungee",
+      "description": "The open-source desktop agent you can rewind. Say the job, watch it done in your apps, snap it back.",
+      "language": "TypeScript",
+      "created_at": "2026-12-23T04:07:08Z",
+      "stars_total": 694,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 111,
+      "open_issues": 0,
+      "size": 5914,
+      "homepage": "https://sherwinvishesh.github.io/bungee/",
+      "license_spdx": "Apache-2.0",
+      "score_total": 64,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「mcp server」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-28T00:52:59Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「mcp server、computer use、ai agent」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「mcp server、computer use、ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、MCP、automation」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 694 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-28，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 7,
+      "stars_velocity": 99.1,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "7 天前新建",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "ilyasakin/bloodpdf",
+      "display_name": "ilyasakin/bloodpdf",
+      "html_url": "https://github.com/ilyasakin/bloodpdf",
+      "description": "Pure-Blood (caps: [], 0 unsafe, 0 Wasm host imports) HTML5+CSS3 to PDF 1.7 engine — 0.9989 SSIM Chrome 159 1:1 parity, 100x faster, SSRF-impossible",
+      "language": "JavaScript",
+      "created_at": "2026-12-28T00:48:47Z",
+      "stars_total": 177,
+      "stars_1d": 87,
+      "stars_7d": null,
+      "forks": 12,
+      "open_issues": 14,
+      "size": 4787,
+      "homepage": "https://ilyasakin.dev/bloodpdf/",
+      "license_spdx": "MIT",
+      "score_total": 73,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "数据分析与办公自动化方向，命中「pdf」，建议验证「表格或单据 → 可复核的数据」",
+      "target_audience": "办公与数据分析人员",
+      "input_output": "建议验证「表格或单据 → 可复核的数据」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 10 行脱敏订单和一张模拟单据核对行数与合计",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T20:38:14Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「pdf」，匹配数据分析与办公自动化",
+        "可核对的成果包括「pdf」，未检出示例"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「pdf」，匹配数据分析与办公自动化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「pdf」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 177 星，日增 87，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "数据分析与办公自动化",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 2,
+      "stars_velocity": 87,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "2 天前新建",
+        "今日 +87 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "codesiddhant/3d-animator-lite",
+      "display_name": "codesiddhant/3d-animator-lite",
+      "html_url": "https://github.com/codesiddhant/3d-animator-lite",
+      "description": "3D animation skill for Claude Code: type one sentence, get a cinematic 3D animation as MP4. Only code (three.js + shaders): no AI video model, no Blender, no credits. Text to 3D video with ocean, clouds, rain, lightning, motion blur, seamless loops, 4K. Works with Codex and Antigravity. Live demo inside.",
+      "language": "JavaScript",
+      "created_at": "2026-12-25T07:47:05Z",
+      "stars_total": 176,
+      "stars_1d": 61,
+      "stars_7d": null,
+      "forks": 34,
+      "open_issues": 0,
+      "size": 108292,
+      "homepage": "https://www.siddhantgour.com/store/3d-animator?utm_source=github&utm_medium=about",
+      "license_spdx": "NOASSERTION",
+      "score_total": 73,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "智能助手与工具方向，命中「agent skills」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T21:24:21Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 4 天前更新",
+      "reasons": [
+        "仓库信息提到「agent skills、claude skills」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「agent skills、claude skills」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 4,
+          "max": 15,
+          "reason": "未找到明确的成品格式，附有示例线索"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill、Skills」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 176 星，日增 61，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 5,
+      "stars_velocity": 61,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +61 Star"
+      ]
+    },
+    {
+      "full_name": "fuzionix/muse-os",
+      "display_name": "fuzionix/muse-os",
+      "html_url": "https://github.com/fuzionix/muse-os",
+      "description": "A desktop-style Muse Space with files, terminal, editor, previews, and live system status.",
+      "language": null,
+      "created_at": "2026-12-27T06:31:12Z",
+      "stars_total": 178,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 20,
+      "open_issues": 0,
+      "size": 61,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 57,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "数据分析与办公自动化方向，命中「dashboard」，建议验证「表格或单据 → 可复核的数据」",
+      "target_audience": "办公与数据分析人员",
+      "input_output": "建议验证「表格或单据 → 可复核的数据」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 10 行脱敏订单和一张模拟单据核对行数与合计",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T15:57:27Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「dashboard」，匹配数据分析与办公自动化",
+        "可核对的成果包括「dashboard」，未检出示例"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「dashboard」，匹配数据分析与办公自动化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「dashboard」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 178 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "数据分析与办公自动化",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 3,
+      "stars_velocity": 59.3,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "3 天前新建"
+      ]
+    },
+    {
+      "full_name": "motionsites-ai/cinematic-scroll",
+      "display_name": "Motionsites-AI/cinematic-scroll",
+      "html_url": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "description": "Cinematic Scroll Websites: make your AI agent build cinematic websites that play as you scroll. A free skill for Claude Code, Codex and Cursor, with ten scroll designs and their build prompts. By MotionSites.",
+      "language": "JavaScript",
+      "created_at": "2026-12-25T04:56:32Z",
+      "stars_total": 508,
+      "stars_1d": 57,
+      "stars_7d": null,
+      "forks": 70,
+      "open_issues": 1,
+      "size": 10361,
+      "homepage": "https://motionsites.ai",
+      "license_spdx": "MIT",
+      "score_total": 68,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "智能助手与工具方向，命中「ai agent」，建议验证「任务说明 → 工具调用结果」",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-25T05:06:46Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 5 天前更新",
+      "reasons": [
+        "仓库信息提到「ai agent」，匹配智能助手与工具",
+        "可核对的组合线索「Codex、Skill」"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「ai agent」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 508 星，日增 57，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-25，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "全能 AI 与效率工具"
+      ],
+      "age_days": 5,
+      "stars_velocity": 57,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +57 Star"
+      ]
+    }
+  ]
+}

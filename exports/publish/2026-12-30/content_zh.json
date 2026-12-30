@@ -1,0 +1,296 @@
+{
+  "37800556-boop/product-story-skill": {
+    "highlights_zh": "11 条案例；MIT",
+    "summary_zh": "Codex Skill 形式的剧情带货编剧工具，用产品故事、新闻改编和 11 条案例，写出有情感转折与购买理由的中文短片剧本。创建 10 天 154 Star。",
+    "tagline_zh": "用产品故事与新闻改编写有情感转折的中文带货短片剧本",
+    "title_zh": "剧情带货编剧 Skill",
+    "translation_status": "ai"
+  },
+  "abedelez/assemblium": {
+    "highlights_zh": "<1 MB；10 个 MCP 工具；MIT",
+    "summary_zh": "纯 x86-64 NASM 汇编、无 libc 与外部库，宣称支持 TLS 1.3、HTTP/3、H.264、Shadow DOM、MCP 工具与 Playwright CDP，跨 Linux/Windows/macOS。创建 3 天 403 Star，实际完成度待核对。",
+    "tagline_zh": "不到 1 MB 纯汇编实现的现代 Web 与 AI Agent 浏览器",
+    "title_zh": "Assemblium 汇编浏览器",
+    "translation_status": "ai"
+  },
+  "aidengeungeun/vein": {
+    "highlights_zh": "本地转写；MIT",
+    "summary_zh": "号称极快的 Mac 转写工具，本地运行不外传。创建 4 天 103 Star，速度宣称待核对。",
+    "tagline_zh": "55 分钟课程 10 秒转完，数据不出 Mac",
+    "title_zh": "Vein Mac 本地转写",
+    "translation_status": "ai"
+  },
+  "alisharjeell/buadive": {
+    "highlights_zh": "Rust；语音交互；MIT",
+    "summary_zh": "主打极速电脑操作，运行中可语音说话、中途改变主意改任务。创建 5 天 989 Star。",
+    "tagline_zh": "Rust 写的高速 Computer Use Agent，可边说边改任务",
+    "title_zh": "Buadive 电脑操作 Agent",
+    "translation_status": "ai"
+  },
+  "andrew-babo/gflow4ai": {
+    "highlights_zh": "MCP/REST 接入；MIT",
+    "summary_zh": "免费开源的 Windows 工作室，Claude、ChatGPT、Cursor 等可经 MCP/REST 调用，用自有 Google Flow 账号生成图片和视频。创建 1 天 2064 Star。",
+    "tagline_zh": "让 MCP/REST Agent 用你自己的 Google Flow 账号出图出视频",
+    "title_zh": "GFlow AI 图像视频工作室",
+    "translation_status": "ai"
+  },
+  "anomalyco/switchblade": {
+    "highlights_zh": "跨平台；MIT",
+    "summary_zh": "原生键盘启动器，三大桌面平台可用。创建 2 天 547 Star。",
+    "tagline_zh": "跨 macOS、Windows、Linux 的原生键盘启动器",
+    "title_zh": "Switchblade 键盘启动器",
+    "translation_status": "ai"
+  },
+  "breakkkkkk/bjx-wechat-work-ipad": {
+    "highlights_zh": "私有化部署；许可证待核对",
+    "summary_zh": "支持多账号、消息收发、群聊与客户管理、朋友圈、自动回复、AI 智能客服、CRM 对接与 Webhook 回调，可私有化部署，免费试用 3 天。创建 8 天 317 Star。",
+    "tagline_zh": "企微多账号云端在线、消息群聊客户管理与 AI 客服 API",
+    "title_zh": "企业微信 iPad 协议机器人",
+    "translation_status": "ai"
+  },
+  "canraenn9/solis": {
+    "highlights_zh": "100+ 小部件；GPL-3.0",
+    "summary_zh": "无需账号、不收集数据，高度可定制。创建 5 天 333 Star。",
+    "tagline_zh": "100+ 小部件、32 主题、11 语言的可定制任务栏",
+    "title_zh": "Solis Windows 11 任务栏",
+    "translation_status": "ai"
+  },
+  "codejunkie99/zerochrome": {
+    "highlights_zh": "极小体积；许可证待核对",
+    "summary_zh": "实验性程序化视频引擎，宣称 337 KB ELF、150 fps、内存 9.25 MiB。创建 10 天 392 Star，性能宣称待核对。",
+    "tagline_zh": "337 KB 的零浏览器程序化视频引擎，号称快 Remotion 30 倍",
+    "title_zh": "ZeroChrome 视频引擎",
+    "translation_status": "ai"
+  },
+  "codesiddhant/3d-animator-lite": {
+    "highlights_zh": "纯代码渲染；许可证待核对",
+    "summary_zh": "Claude Code 的 3D 动画 Skill：一句话出 MP4，纯 three.js 与着色器代码，无需 Blender 与额度。创建 5 天 176 Star。",
+    "tagline_zh": "一句话生成电影感 3D 动画 MP4，不用 AI 视频模型",
+    "title_zh": "3D Animator Lite",
+    "translation_status": "ai"
+  },
+  "elsyegvirre/clipboard-crypto-guard": {
+    "highlights_zh": "实时防护；MIT",
+    "summary_zh": "Windows 剪贴板安全监控，检测并拦截 crypto-clipper 与未授权剪贴板劫持。创建 2 天 422 Star。",
+    "tagline_zh": "实时检测拦截加密剪贴板劫持恶意软件",
+    "title_zh": "Clipboard Crypto Guard",
+    "translation_status": "ai"
+  },
+  "elsyegvirre/clipbrain": {
+    "highlights_zh": "全本地；MIT",
+    "summary_zh": "修语法、提取数据、翻译与格式化，一键完成，全部本地运行。创建 1 天 164 Star。",
+    "tagline_zh": "100% 本地运行的 AI 剪贴板管理器，一键改语法翻译",
+    "title_zh": "ClipBrain 本地 AI 剪贴板",
+    "translation_status": "ai"
+  },
+  "elsyegvirre/priv-esc-auditor": {
+    "highlights_zh": "自动修复；MIT",
+    "summary_zh": "审计并自动修复未引用服务路径与不安全服务权限等 LPE 问题。创建 2 天 414 Star。",
+    "tagline_zh": "检测并修复 Windows 本地提权隐患",
+    "title_zh": "Priv-Esc Auditor 提权审计",
+    "translation_status": "ai"
+  },
+  "everettjf/pocketnt": {
+    "highlights_zh": "用户态内核；GPL-3.0",
+    "summary_zh": "ARM64 原生运行，x64 与 32 位 x86 经 Windows 自带翻译层，无需虚拟机。创建 4 天 2395 Star。",
+    "tagline_zh": "无虚拟机在安卓上运行 Windows 程序的用户态 NT 内核",
+    "title_zh": "PocketNT 安卓跑 Windows 程序",
+    "translation_status": "ai"
+  },
+  "frankchu91/elemental-agent-skills": {
+    "highlights_zh": "3 项 Skill；MIT",
+    "summary_zh": "三项基础 Agent Skill 组成自主 Agent 闭环，兼容 Claude Code 与 Codex。创建 1 天 99 Star。",
+    "tagline_zh": "设计原则、项目目标、实证研究三件套闭环 Skill",
+    "title_zh": "Elemental Agent Skills",
+    "translation_status": "ai"
+  },
+  "fursonek/smooth": {
+    "highlights_zh": "Rust；GPL-3.0",
+    "summary_zh": "为 Windows 11 提供 bar、home panel、Start 与窗口切换，Rust 实现。创建 6 天 12009 Star。",
+    "tagline_zh": "Rust 写的任务栏、主面板、开始菜单与窗口切换器",
+    "title_zh": "Smooth Windows 11 桌面壳",
+    "translation_status": "ai"
+  },
+  "fuzionix/muse-os": {
+    "highlights_zh": "桌面式界面；MIT",
+    "summary_zh": "把文件、终端、编辑器、预览和实时系统状态装进一个桌面式 Muse Space。创建 3 天 178 Star。",
+    "tagline_zh": "桌面式 Muse Space：文件、终端、编辑器与系统状态",
+    "title_zh": "Muse OS 桌面空间",
+    "translation_status": "ai"
+  },
+  "fxrnands/kisalora-animation": {
+    "highlights_zh": "全流程；许可证待核对",
+    "summary_zh": "从创意、剧本、分镜到可渲染视频，含字幕与缩略图，面向印尼语内容。创建 5 天 150 Star。",
+    "tagline_zh": "印尼语 2.5D 卡通短片从创意到成片的 Claude Skill",
+    "title_zh": "Kisalora 2.5D 动画 Skill",
+    "translation_status": "ai"
+  },
+  "hahaxiang27/helans-douyin": {
+    "highlights_zh": "Docker 部署；MIT",
+    "summary_zh": "支持行业与创意筛选、链接收藏、改编指令，Docker 一键部署。创建 9 天 96 Star。",
+    "tagline_zh": "抖音 AI 短视频获客带货爆款采集复刻平台",
+    "title_zh": "Helans AI 抖音带货平台",
+    "translation_status": "ai"
+  },
+  "hajimi183/exercise": {
+    "highlights_zh": "待核对",
+    "summary_zh": "仓库描述仅称「一个电商agent」，具体功能、用法与许可证待核对。创建 8 天 90 Star。",
+    "tagline_zh": "一个电商 Agent，细节待核对",
+    "title_zh": "电商 Agent（exercise）",
+    "translation_status": "ai"
+  },
+  "hhakobian/claudus": {
+    "highlights_zh": "多 Agent；MIT",
+    "summary_zh": "看清每一步、检查每次改动、同时运行多个 Agent，支持 Mac、Windows、Linux。创建 2 天 309 Star。",
+    "tagline_zh": "免费开源的 Claude Code 编辑器与 GUI，可多 Agent 并行",
+    "title_zh": "Claudus Claude Code 图形界面",
+    "translation_status": "ai"
+  },
+  "huifer/affiliate-to-cross-border-ecommerce": {
+    "highlights_zh": "系列教程；许可证待核对",
+    "summary_zh": "从联盟营销走向跨境独立站的系列教程，共 00–06 篇，面向一人公司全球化电商。创建 10 天 188 Star。",
+    "tagline_zh": "一人公司全球化电商行动教程（00-06）",
+    "title_zh": "联盟营销到跨境独立站教程",
+    "translation_status": "ai"
+  },
+  "ilyasakin/bloodpdf": {
+    "highlights_zh": "PDF 1.7；MIT",
+    "summary_zh": "纯净权限模型（无 unsafe、无 Wasm host imports）的 HTML5+CSS3 转 PDF 1.7 引擎，宣称与 Chrome 高度一致且快 100 倍、防 SSRF。创建 2 天 177 Star，性能宣称待核对。",
+    "tagline_zh": "零权限、号称比 Chrome 快 100 倍的 HTML/CSS 转 PDF",
+    "title_zh": "BloodPDF HTML 转 PDF 引擎",
+    "translation_status": "ai"
+  },
+  "jeanxcrj/good-rag": {
+    "highlights_zh": "待核对",
+    "summary_zh": "仓库描述仅称印刷与 Web 排版工具，具体功能待核对。创建 8 天 109 Star。",
+    "tagline_zh": "面向印刷与 Web 的排版工具，细节待核对",
+    "title_zh": "Good Rag 排版工具",
+    "translation_status": "ai"
+  },
+  "keven-crick/hardwire": {
+    "highlights_zh": "接线到外壳全流程；MIT",
+    "summary_zh": "本地 AI Agent 工作台，支持 ESP32、Arduino、树莓派 Pico 与 STM32：按已有零件规划 3D 接线、编写并烧录固件、在虚拟或真实板上测试、生成可打印外壳。创建 1 天 95 Star。",
+    "tagline_zh": "为 ESP32、Arduino 等规划接线、写固件并生成外壳",
+    "title_zh": "Hardwire 硬件 AI 工作台",
+    "translation_status": "ai"
+  },
+  "kriswuli006/amazon-product-research-skill": {
+    "highlights_zh": "离线计算；MIT",
+    "summary_zh": "Codex 用亚马逊选品 Skill：分析 ASIN、竞品 Listing、关键词和买家评论，离线计算品牌集中度，生成选品报告与图表。创建 4 天 105 Star。",
+    "tagline_zh": "分析 ASIN、竞品 Listing、关键词与评论生成选品报告",
+    "title_zh": "亚马逊选品竞品分析 Skill",
+    "translation_status": "ai"
+  },
+  "kriswuli006/ecommerce-product-image-skill": {
+    "highlights_zh": "9 张案例；MIT",
+    "summary_zh": "Codex 用电商商品图 Skill，覆盖亚马逊主图、场景图与详情页分镜和 AI 生图提示词，附 9 张套图案例，出图需接图像工具。创建 4 天 102 Star。",
+    "tagline_zh": "为亚马逊主图、场景图、详情页设计分镜与生图提示词",
+    "title_zh": "电商商品图 AI Skill",
+    "translation_status": "ai"
+  },
+  "lusor-ai/phone-cli": {
+    "highlights_zh": "MCP；零 Xcode；MIT",
+    "summary_zh": "无需 Xcode 即可从命令行或 MCP 控制真实 iPhone（iOS 27+）和安卓设备。创建 5 天 181 Star。",
+    "tagline_zh": "命令行或 MCP 控制真实 iPhone 与安卓手机",
+    "title_zh": "Phone CLI 真机控制",
+    "translation_status": "ai"
+  },
+  "matinsenpai/senpai-academy": {
+    "highlights_zh": "Obsidian 兼容；Apache-2.0",
+    "summary_zh": "兼容 Obsidian，带练习、提示与间隔复习，课程保存在互链 Markdown vault。创建 6 天 229 Star。",
+    "tagline_zh": "用自己的 AI Agent 学习，课程存进互链 Markdown 库",
+    "title_zh": "Senpai Academy AI 学习",
+    "translation_status": "ai"
+  },
+  "mcncarl/reed": {
+    "highlights_zh": "本地只读；许可证待核对",
+    "summary_zh": "面向已授权快照的本地只读查询，覆盖微信、企业微信、QQ、飞书/Lark、Gmail 与 AI 对话。创建 4 天 113 Star。",
+    "tagline_zh": "本地只读查询微信、QQ、飞书、Gmail 与 AI 对话快照",
+    "title_zh": "Reed 本地对话查询",
+    "translation_status": "ai"
+  },
+  "mmmmiss/desksill": {
+    "highlights_zh": "本地运行；MIT",
+    "summary_zh": "纯音乐白噪音、勿扰静音、番茄钟、双链笔记、思维导图、流程图，支持 AI 60 秒造插件，Win/Mac 开箱即用。创建 6 天 114 Star。",
+    "tagline_zh": "免费开源本地 4K 自习室与模块化桌面工作台",
+    "title_zh": "Desksill 沉浸自习室工作台",
+    "translation_status": "ai"
+  },
+  "motionsites-ai/cinematic-scroll": {
+    "highlights_zh": "10 种设计；MIT",
+    "summary_zh": "免费 Skill，兼容 Claude Code、Codex 与 Cursor，附十种滚动设计及其构建提示词。创建 5 天 508 Star。",
+    "tagline_zh": "让 Agent 做随滚动播放的电影感网站，附十种设计",
+    "title_zh": "Cinematic Scroll 滚动网站 Skill",
+    "translation_status": "ai"
+  },
+  "myzhao0114-del/automatic-word": {
+    "highlights_zh": "修订模式排版；许可证待核对",
+    "summary_zh": "支持 SCI、APA、公文、毕业论文等规范，可配合 Codex、Claude Code 使用。创建 8 天 135 Star。",
+    "tagline_zh": "AI 识别 Word 结构，在修订模式下按规范分步排版",
+    "title_zh": "Automatic Word 智能排版",
+    "translation_status": "ai"
+  },
+  "ninehills/weixin-runtime": {
+    "highlights_zh": "容器化；MIT",
+    "summary_zh": "统一微信 Linux 桌面（Selkies + Pelorus）与本地历史 CLI/MCP（wx-cli）。创建 9 天 91 Star。",
+    "tagline_zh": "一个容器里跑微信 Linux 桌面与本地历史 CLI/MCP",
+    "title_zh": "Weixin Runtime 微信容器",
+    "translation_status": "ai"
+  },
+  "paipiange2/ai-minigame-publisher": {
+    "highlights_zh": "17 平台；MIT",
+    "summary_zh": "本地可视化工作台，400+ OpenGame 模板，扫码或填 Key 登录，可选 AI 二创，17 个小游戏平台一键发布。创建 4 天 437 Star。",
+    "tagline_zh": "400+ 模板、17 平台一键上架的小游戏可视化工作台",
+    "title_zh": "AI 小游戏一键发布台",
+    "translation_status": "ai"
+  },
+  "r44vc0rp/bleed": {
+    "highlights_zh": "免账号；MIT",
+    "summary_zh": "浏览器内设计工具，面向人与 Agent，免费无需账号。创建 1 天 211 Star。",
+    "tagline_zh": "布局、修图、实时着色器与代码同处一个画布",
+    "title_zh": "Bleed 浏览器设计工具",
+    "translation_status": "ai"
+  },
+  "return7-t/wechat-hongbao": {
+    "highlights_zh": "19 套示例；MIT",
+    "summary_zh": "Codex Skill，支持本地试排、素材校验与打包，附 19 套可复现示例。创建 2 天 122 Star。",
+    "tagline_zh": "一句话或一张照片设计微信红包封面与挂件",
+    "title_zh": "微信异形红包封面 Skill",
+    "translation_status": "ai"
+  },
+  "s-kris/transfuse": {
+    "highlights_zh": "1.8 MB；MIT",
+    "summary_zh": "支持 Mac、Windows、Linux，无需账号，导入 Postman 与 Bruno 集合。创建 1 天 256 Star。",
+    "tagline_zh": "1.8 MB 跨平台 API 客户端，可导入 Postman/Bruno",
+    "title_zh": "Transfuse API 客户端",
+    "translation_status": "ai"
+  },
+  "sherwinvishesh/bungee": {
+    "highlights_zh": "可回退；Apache-2.0",
+    "summary_zh": "开源桌面 Agent，主打可回退：下达任务、观看其在应用中执行、不满意可恢复原状。创建 7 天 694 Star。",
+    "tagline_zh": "说出任务看着它在你的应用里做完，还能一键弹回",
+    "title_zh": "Bungee 可回退桌面 Agent",
+    "translation_status": "ai"
+  },
+  "windysha/windroid": {
+    "highlights_zh": "免 root；GPL-3.0",
+    "summary_zh": "无需 root、无需虚拟机，在安卓普通应用中运行。创建 2 天 526 Star。",
+    "tagline_zh": "普通应用内原生运行未修改的 Windows 10 Mobile ARM64",
+    "title_zh": "Windroid 安卓跑 Win10 Mobile",
+    "translation_status": "ai"
+  },
+  "yetone/alma": {
+    "highlights_zh": "全平台；MIT",
+    "summary_zh": "面向 macOS、Windows、Linux、iPhone 与 Android 的 AI agent harness，同时是 herdr 的图形客户端。创建 6 天 8034 Star。",
+    "tagline_zh": "跨桌面与移动端的 AI Agent harness 与 herdr GUI 客户端",
+    "title_zh": "Alma Agent 桌面客户端",
+    "translation_status": "ai"
+  },
+  "zhinea/tinydroid": {
+    "highlights_zh": "50 MB 内存；许可证待核对",
+    "summary_zh": "单进程运行安卓 11 应用，支持 Windows、Linux 与浏览器，无需虚拟机。创建 2 天 2236 Star。",
+    "tagline_zh": "50 MB 内存跑安卓 11 应用，无需虚拟机",
+    "title_zh": "TinyDroid 轻量安卓模拟器",
+    "translation_status": "ai"
+  }
+}
