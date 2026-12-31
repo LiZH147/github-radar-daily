@@ -1,0 +1,1273 @@
+{
+  "preset": "creator",
+  "column": "自媒体与知识库",
+  "description": "订阅、写作排版、字幕与知识检索",
+  "date": "2026-12-31",
+  "scan": {
+    "mode": "newstars",
+    "status": "success",
+    "repos_updated": 680,
+    "created_after": "2026-12-24",
+    "min_stars": 90,
+    "warnings": []
+  },
+  "items": [
+    {
+      "full_name": "paipiange2/easygame",
+      "display_name": "paipiange2/easygame",
+      "html_url": "https://github.com/paipiange2/easygame",
+      "description": "拍片哥EasyGame（原 ai-minigame-publisher）— AI 小游戏多平台一键发布与小白可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click publisher for 17 platforms",
+      "language": "JavaScript",
+      "created_at": "2026-12-26T06:02:46Z",
+      "stars_total": 523,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 75,
+      "open_issues": 2,
+      "size": 3101,
+      "homepage": "https://paipiange2.github.io/easygame/",
+      "license_spdx": "MIT",
+      "score_total": 75,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "拍片哥EasyGame（原 ai-minigame-publisher）— AI 小游戏多平台一键发布与小白可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click pub",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T06:24:29Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「douyin」，匹配自媒体与知识库",
+        "可核对的成果包括「模板」，未检出示例"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「douyin」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「模板」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 523 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 104.6,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建"
+      ]
+    },
+    {
+      "full_name": "callout-studio/meet-callout-studio-video",
+      "display_name": "Callout-Studio/meet-callout-studio-video",
+      "html_url": "https://github.com/Callout-Studio/meet-callout-studio-video",
+      "description": "Remotion code, assets, and a step-by-step guide to how I made the \"Meet Callout Studio\" launch video with AI.",
+      "language": "TypeScript",
+      "created_at": "2026-12-29T23:59:13Z",
+      "stars_total": 132,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 15,
+      "open_issues": 0,
+      "size": 59748,
+      "homepage": "https://youtu.be/_eY6uIqYdIQ?si=bTMRqtXEO6S1qTSV",
+      "license_spdx": "NOASSERTION",
+      "score_total": 57,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 TypeScript 线索，需核对安装步骤",
+      "one_liner_zh": "自媒体与知识库方向，命中「obsidian」，建议验证「文章或订阅源 → 可检索资料」",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T07:38:03Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「obsidian」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「obsidian」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 TypeScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Obsidian」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 132 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 2,
+      "stars_velocity": 66.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "2 天前新建"
+      ]
+    },
+    {
+      "full_name": "heman10x-ngu/whisper.blood",
+      "display_name": "Heman10x-NGU/whisper.blood",
+      "html_url": "https://github.com/Heman10x-NGU/whisper.blood",
+      "description": "Whisper speech-to-text engine in Blood 0.0.22 and Apple Metal. 403 KB binary, 8-lane batched decoding, 3.0x faster than whisper.cpp greedy, zero network access.",
+      "language": "Python",
+      "created_at": "2026-12-26T22:03:32Z",
+      "stars_total": 200,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 16,
+      "open_issues": 10,
+      "size": 5583,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "AI视频与内容素材方向，命中「speech to text」，建议验证「语音 → 文字稿」",
+      "target_audience": "视频创作者",
+      "input_output": "建议验证「语音 → 文字稿」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用自录的 15 秒音频核对数字和专有名词",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T20:27:47Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「speech to text」，匹配AI视频与内容素材",
+        "Python / 脚本。找到 Python 线索，需核对安装步骤"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「speech to text」，匹配AI视频与内容素材"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 200 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "AI视频与内容素材",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 40.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建"
+      ]
+    },
+    {
+      "full_name": "paipiange2/ai-minigame-publisher",
+      "display_name": "paipiange2/ai-minigame-publisher",
+      "html_url": "https://github.com/paipiange2/ai-minigame-publisher",
+      "description": "AI 小游戏多平台一键发布与本地可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click publisher for 17 mini-game platforms",
+      "language": "JavaScript",
+      "created_at": "2026-12-26T06:02:46Z",
+      "stars_total": 437,
+      "stars_1d": 82,
+      "stars_7d": null,
+      "forks": 59,
+      "open_issues": 2,
+      "size": 386,
+      "homepage": "https://paipiange2.github.io/ai-minigame-publisher/",
+      "license_spdx": "MIT",
+      "score_total": 83,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "AI 小游戏多平台一键发布与本地可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click publisher for 17 mini-game platforms",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T23:56:34Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「douyin」，匹配自媒体与知识库",
+        "可核对的成果包括「模板」，未检出示例"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「douyin」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「模板」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 437 星，日增 82，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 82,
+      "streak_days": 3,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +82 Star",
+        "连续上榜 3 天"
+      ]
+    },
+    {
+      "full_name": "return7-t/wechat-hongbao",
+      "display_name": "Return7-T/wechat-hongbao",
+      "html_url": "https://github.com/Return7-T/wechat-hongbao",
+      "description": "用一句话或一张照片自由设计微信异形红包封面与挂件的 Codex Skill，支持本地试排、素材校验与打包，附 19 套可复现示例。",
+      "language": "HTML",
+      "created_at": "2026-12-28T07:37:46Z",
+      "stars_total": 166,
+      "stars_1d": 44,
+      "stars_7d": null,
+      "forks": 34,
+      "open_issues": 0,
+      "size": 116951,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 68,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "用一句话或一张照片自由设计微信异形红包封面与挂件的 Codex Skill，支持本地试排、素材校验与打包，附 19 套可复现示例。",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-28T15:20:20Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 3 天前更新",
+      "reasons": [
+        "仓库信息提到「wechat」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "热榜",
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「wechat」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 4,
+          "max": 15,
+          "reason": "未找到明确的成品格式，附有示例线索"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 166 星，日增 44，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-28，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 3,
+      "stars_velocity": 44,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "3 天前新建",
+        "今日 +44 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "ptachlasp/praxis",
+      "display_name": "ptachlasp/praxis",
+      "html_url": "https://github.com/ptachlasp/praxis",
+      "description": "Plain-text tasks and projects for Obsidian, with a calendar and a project timeline.",
+      "language": "TypeScript",
+      "created_at": "2026-12-28T17:13:53Z",
+      "stars_total": 90,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 6,
+      "open_issues": 1,
+      "size": 16612,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 60,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 TypeScript 线索，需核对安装步骤",
+      "one_liner_zh": "自媒体与知识库方向，命中「obsidian」，建议验证「文章或订阅源 → 可检索资料」",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T14:55:44Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「obsidian」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「obsidian」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 TypeScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Obsidian」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 90 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 3,
+      "stars_velocity": 30.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "3 天前新建"
+      ]
+    },
+    {
+      "full_name": "alanwpy/obsidian-agent-mesh",
+      "display_name": "AlanWPY/obsidian-agent-mesh",
+      "html_url": "https://github.com/AlanWPY/obsidian-agent-mesh",
+      "description": "Local-first multi-agent mission control & session orchestrator for Obsidian (Claude Code, Codex CLI, Gemini CLI, Aider, OpenCode) with auto-discovery, drill-down inspector & token heatmap calendar.",
+      "language": "JavaScript",
+      "created_at": "2026-12-26T16:23:11Z",
+      "stars_total": 100,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 9,
+      "open_issues": 0,
+      "size": 8330,
+      "homepage": "https://alanwpy.github.io/obsidian-agent-mesh/",
+      "license_spdx": "MIT",
+      "score_total": 64,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "自媒体与知识库方向，命中「obsidian」，建议验证「文章或订阅源 → 可检索资料」",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T03:18:10Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「obsidian」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「obsidian」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Obsidian、MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 100 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 20.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "5 天前新建"
+      ]
+    },
+    {
+      "full_name": "fxrnands/kisalora-animation",
+      "display_name": "fxrnands/kisalora-animation",
+      "html_url": "https://github.com/fxrnands/kisalora-animation",
+      "description": "Skill Claude untuk membuat short animasi kartun 2.5D berbahasa Indonesia: dari ide, naskah, dan storyboard sampai video siap render, lengkap dengan subtitle dan thumbnail.",
+      "language": "JavaScript",
+      "created_at": "2026-12-25T14:02:16Z",
+      "stars_total": 180,
+      "stars_1d": 30,
+      "stars_7d": null,
+      "forks": 31,
+      "open_issues": 0,
+      "size": 31916,
+      "homepage": null,
+      "license_spdx": "NOASSERTION",
+      "score_total": 51,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 JavaScript 线索，需核对安装步骤",
+      "one_liner_zh": "AI视频与内容素材方向，命中「subtitle」，建议验证「短片或音轨 → 视频素材或字幕」",
+      "target_audience": "视频创作者",
+      "input_output": "建议验证「短片或音轨 → 视频素材或字幕」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用 15 秒自有片段核对时长和同步",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-30T04:19:17Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "可核对的成果包括「subtitle」，未检出示例",
+        "仓库信息提到「subtitle」，匹配AI视频与内容素材"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「subtitle」，匹配AI视频与内容素材"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「subtitle」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 JavaScript 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 180 星，日增 30，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-30，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "AI视频与内容素材",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 6,
+      "stars_velocity": 30,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +30 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "mcncarl/reed",
+      "display_name": "mcncarl/Reed",
+      "html_url": "https://github.com/mcncarl/Reed",
+      "description": "Local, read-only queries for authorized WeChat, WeCom, QQ, Feishu, Lark, Gmail and AI conversation snapshots",
+      "language": "Python",
+      "created_at": "2026-12-26T04:01:45Z",
+      "stars_total": 113,
+      "stars_1d": 0,
+      "stars_7d": null,
+      "forks": 25,
+      "open_issues": 0,
+      "size": 340,
+      "homepage": null,
+      "license_spdx": "NOASSERTION",
+      "score_total": 57,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "自媒体与知识库方向，命中「wechat」，建议验证「文章或订阅源 → 可检索资料」",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T12:29:40Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 4 天前更新",
+      "reasons": [
+        "仓库信息提到「wechat」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「wechat」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Lark」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 113 星，日增 0，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 22.6,
+      "streak_days": 3,
+      "fresh_reasons": [
+        "5 天前新建",
+        "连续上榜 3 天"
+      ]
+    },
+    {
+      "full_name": "mmmmiss/desksill",
+      "display_name": "mmmmiss/DeskSill",
+      "html_url": "https://github.com/mmmmiss/DeskSill",
+      "description": "✨ 免费开源的本地 4K 沉浸自习室 & 模块化桌面工作台｜纯音乐白噪音 · 勿扰静音 · 番茄钟 · 双链笔记 · 思维导图 · 流程图 · 支持 AI 60 秒造插件（Win / Mac 开箱即用）",
+      "language": "TypeScript",
+      "created_at": "2026-12-24T15:30:58Z",
+      "stars_total": 114,
+      "stars_1d": 10,
+      "stars_7d": null,
+      "forks": 6,
+      "open_issues": 1,
+      "size": 153546,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 33,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "✨ 免费开源的本地 4K 沉浸自习室 & 模块化桌面工作台｜纯音乐白噪音 · 勿扰静音 · 番茄钟 · 双链笔记 · 思维导图 · 流程图 · 支持 AI 60 秒造插件（Win / Mac 开箱即用）",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T16:46:19Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「local-first」，匹配本地部署与成本优化"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「local-first」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 114 星，日增 10，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 7,
+      "stars_velocity": 10,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "7 天前新建",
+        "今日 +10 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "matinsenpai/senpai-academy",
+      "display_name": "MatinSenPai/senpai-academy",
+      "html_url": "https://github.com/MatinSenPai/senpai-academy",
+      "description": "Learn with your own AI agent and keep every course in a linked Markdown vault. Obsidian compatible, with practice, hints and spaced review.",
+      "language": "Python",
+      "created_at": "2026-12-24T07:53:58Z",
+      "stars_total": 229,
+      "stars_1d": 11,
+      "stars_7d": null,
+      "forks": 14,
+      "open_issues": 3,
+      "size": 200984,
+      "homepage": "https://matinsenpai.github.io/senpai-academy/",
+      "license_spdx": "Apache-2.0",
+      "score_total": 60,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "自媒体与知识库方向，命中「obsidian」，建议验证「文章或订阅源 → 可检索资料」",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-28T13:07:01Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 3 天前更新",
+      "reasons": [
+        "仓库信息提到「obsidian」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「obsidian」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「Obsidian」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 229 星，日增 11，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-28，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 Apache-2.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 7,
+      "stars_velocity": 11,
+      "streak_days": 5,
+      "fresh_reasons": [
+        "7 天前新建",
+        "今日 +11 Star",
+        "连续上榜 5 天"
+      ]
+    },
+    {
+      "full_name": "aidengeungeun/vein",
+      "display_name": "AidenGeunGeun/Vein",
+      "html_url": "https://github.com/AidenGeunGeun/Vein",
+      "description": "A stupidly fast transcriber for your Mac. A 55-minute class in 10 seconds, and nothing leaves your Mac. Written in Blood.",
+      "language": "Metal",
+      "created_at": "2026-12-26T12:19:42Z",
+      "stars_total": 103,
+      "stars_1d": 4,
+      "stars_7d": null,
+      "forks": 6,
+      "open_issues": 8,
+      "size": 6615,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 21,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "AI视频与内容素材方向，命中「speech to text」，建议验证「语音 → 文字稿」",
+      "target_audience": "视频创作者",
+      "input_output": "建议验证「语音 → 文字稿」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用自录的 15 秒音频核对数字和专有名词",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-29T15:09:06Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「speech to text」，匹配AI视频与内容素材",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「speech to text」，匹配AI视频与内容素材"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 103 星，日增 4，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-29，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "AI视频与内容素材",
+      "columns": [
+        "自媒体与知识库"
+      ],
+      "age_days": 5,
+      "stars_velocity": 4,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +4 Star",
+        "连续上榜 2 天"
+      ]
+    }
+  ]
+}
