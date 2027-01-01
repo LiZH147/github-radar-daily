@@ -1,0 +1,641 @@
+{
+  "preset": "ecommerce",
+  "column": "电商与跨境运营",
+  "description": "选品、商品视觉、评论分析与订单报表",
+  "date": "2027-01-01",
+  "scan": {
+    "mode": "newstars",
+    "status": "success",
+    "repos_updated": 655,
+    "created_after": "2026-12-25",
+    "min_stars": 90,
+    "warnings": []
+  },
+  "items": [
+    {
+      "full_name": "kriswuli006/amazon-product-research-skill",
+      "display_name": "KrisWuli006/amazon-product-research-skill",
+      "html_url": "https://github.com/KrisWuli006/amazon-product-research-skill",
+      "description": "亚马逊选品与竞品分析 AI Skill｜Amazon Product Research for Codex. 分析 ASIN、竞品 Listing、关键词和买家评论，离线计算品牌集中度，生成选品报告与图表。",
+      "language": "Python",
+      "created_at": "2026-12-26T08:08:38Z",
+      "stars_total": 106,
+      "stars_1d": 0,
+      "stars_7d": null,
+      "forks": 66,
+      "open_issues": 0,
+      "size": 8465,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 75,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "亚马逊选品与竞品分析 AI Skill｜Amazon Product Research for Codex. 分析 ASIN、竞品 Listing、关键词和买家评论，离线计算品牌集中度，生成选品报告与图表。",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T13:20:17Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 6 天前更新",
+      "reasons": [
+        "仓库信息提到「agent skills、codex skills」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「agent skills、codex skills」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「报告」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill、Skills」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 106 星，日增 0，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 6,
+      "stars_velocity": 17.7,
+      "streak_days": 3,
+      "fresh_reasons": [
+        "6 天前新建",
+        "连续上榜 3 天"
+      ]
+    },
+    {
+      "full_name": "kriswuli006/ecommerce-product-image-skill",
+      "display_name": "KrisWuli006/ecommerce-product-image-skill",
+      "html_url": "https://github.com/KrisWuli006/ecommerce-product-image-skill",
+      "description": "电商商品图 AI Skill｜Ecommerce Product Images for Codex. 为亚马逊主图、场景图和详情页设计分镜与 AI 生图提示词，附 9 张套图案例。出图需接入图像工具。",
+      "language": "Python",
+      "created_at": "2026-12-26T08:08:55Z",
+      "stars_total": 104,
+      "stars_1d": 0,
+      "stars_7d": null,
+      "forks": 66,
+      "open_issues": 0,
+      "size": 15550,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 75,
+      "deploy_tier": "B",
+      "deploy_reason": "检测到 Skill 或 MCP，需核对宿主与授权",
+      "one_liner_zh": "电商商品图 AI Skill｜Ecommerce Product Images for Codex. 为亚马逊主图、场景图和详情页设计分镜与 AI 生图提示词，附 9 张套图案例。出图需接入图像工具。",
+      "target_audience": "自动化工具使用者",
+      "input_output": "建议验证「任务说明 → 工具调用结果」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用模拟清单核对文件和网络访问范围",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-26T13:19:59Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 6 天前更新",
+      "reasons": [
+        "仓库信息提到「agent skills、codex skills」，匹配智能助手与工具",
+        "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「agent skills、codex skills」，匹配智能助手与工具"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 11,
+          "max": 15,
+          "reason": "可核对的成果包括「product photography、商品图、主图」，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。检测到 Skill 或 MCP，需核对宿主与授权"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 6,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill、Skills」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 104 星，日增 0，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-26，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "智能助手与工具",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 6,
+      "stars_velocity": 17.3,
+      "streak_days": 3,
+      "fresh_reasons": [
+        "6 天前新建",
+        "连续上榜 3 天"
+      ]
+    },
+    {
+      "full_name": "huifer/affiliate-to-cross-border-ecommerce",
+      "display_name": "huifer/affiliate-to-cross-border-ecommerce",
+      "html_url": "https://github.com/huifer/affiliate-to-cross-border-ecommerce",
+      "description": "从联盟营销到跨境独立站：一人公司全球化电商行动教程（00-06）",
+      "language": null,
+      "created_at": "2026-12-20T12:17:13Z",
+      "stars_total": 188,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 43,
+      "open_issues": 1,
+      "size": 7192,
+      "homepage": null,
+      "license_spdx": null,
+      "score_total": 8,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "从联盟营销到跨境独立站：一人公司全球化电商行动教程（00-06）",
+      "target_audience": "适用人群待核对",
+      "input_output": "输入与输出待核对",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "先核对官方示例，再准备脱敏样本",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-21T17:16:55Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 11 天前更新",
+      "reasons": [
+        "常规 GitHub 公开项目",
+        "最近提交 2026-12-21，最新版本 —"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 0,
+          "max": 25,
+          "reason": "没有找到赛道关键词"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 188 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-21，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "未分类",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 12,
+      "stars_velocity": 15.7,
+      "streak_days": 6,
+      "fresh_reasons": [
+        "12 天前新建",
+        "连续上榜 6 天"
+      ]
+    },
+    {
+      "full_name": "37800556-boop/product-story-skill",
+      "display_name": "37800556-boop/product-story-skill",
+      "html_url": "https://github.com/37800556-boop/product-story-skill",
+      "description": "剧情带货编剧 · 用产品故事、新闻改编和 11 条案例，写出有情感转折与购买理由的中文短片剧本。Codex Skill",
+      "language": null,
+      "created_at": "2026-12-20T04:40:14Z",
+      "stars_total": 154,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 42,
+      "open_issues": 0,
+      "size": 27,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 21,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "剧情带货编剧 · 用产品故事、新闻改编和 11 条案例，写出有情感转折与购买理由的中文短片剧本。Codex Skill",
+      "target_audience": "适用人群待核对",
+      "input_output": "输入与输出待核对",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "先核对官方示例，再准备脱敏样本",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-20T04:41:56Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 12 天前更新",
+      "reasons": [
+        "可核对的组合线索「Codex、Skill」",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 0,
+          "max": 25,
+          "reason": "没有找到赛道关键词"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 10,
+          "max": 10,
+          "reason": "可核对的组合线索「Codex、Skill」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 154 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-20，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "未分类",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 12,
+      "stars_velocity": 12.8,
+      "streak_days": 6,
+      "fresh_reasons": [
+        "12 天前新建",
+        "连续上榜 6 天"
+      ]
+    },
+    {
+      "full_name": "hajimi183/exercise",
+      "display_name": "hajimi183/exercise",
+      "html_url": "https://github.com/hajimi183/exercise",
+      "description": "一个电商agent",
+      "language": "Python",
+      "created_at": "2026-12-22T04:29:57Z",
+      "stars_total": 90,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 5,
+      "open_issues": 0,
+      "size": 240,
+      "homepage": null,
+      "license_spdx": null,
+      "score_total": 16,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "一个电商agent",
+      "target_audience": "适用人群待核对",
+      "input_output": "输入与输出待核对",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "先核对官方示例，再准备脱敏样本",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-27T22:32:24Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 5 天前更新",
+      "reasons": [
+        "Python / 脚本。找到 Python 线索，需核对安装步骤",
+        "常规 GitHub 公开项目"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 0,
+          "max": 25,
+          "reason": "没有找到赛道关键词"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 90 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-27，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "未分类",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 10,
+      "stars_velocity": 9.0,
+      "streak_days": 4,
+      "fresh_reasons": [
+        "10 天前新建",
+        "连续上榜 4 天"
+      ]
+    },
+    {
+      "full_name": "hahaxiang27/helans-douyin",
+      "display_name": "hahaxiang27/helans-douyin",
+      "html_url": "https://github.com/hahaxiang27/helans-douyin",
+      "description": "Helans AI · 抖音 AI 短视频获客带货爆款采集复刻平台。行业与创意筛选、链接收藏、改编指令，支持 Docker 一键部署。",
+      "language": "JavaScript",
+      "created_at": "2026-12-21T08:51:11Z",
+      "stars_total": 96,
+      "stars_1d": 4,
+      "stars_7d": null,
+      "forks": 16,
+      "open_issues": 0,
+      "size": 8597,
+      "homepage": "https://www.helansgetai.com/",
+      "license_spdx": "MIT",
+      "score_total": 50,
+      "deploy_tier": "D",
+      "deploy_reason": "提到 Docker，需核对是否强制使用容器",
+      "one_liner_zh": "Helans AI · 抖音 AI 短视频获客带货爆款采集复刻平台。行业与创意筛选、链接收藏、改编指令，支持 Docker 一键部署。",
+      "target_audience": "自媒体与知识管理人员",
+      "input_output": "建议验证「文章或订阅源 → 可检索资料」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用 3 篇自有短文核对来源和重复条目",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-21T16:38:23Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 11 天前更新",
+      "reasons": [
+        "仓库信息提到「douyin」，匹配自媒体与知识库",
+        "命中高频刚需场景"
+      ],
+      "tracks": [
+        "细分命中"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 25,
+          "max": 25,
+          "reason": "仓库信息提到「douyin」，匹配自媒体与知识库"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 4,
+          "max": 15,
+          "reason": "Docker 部署。提到 Docker，需核对是否强制使用容器"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 10,
+          "max": 10,
+          "reason": "命中高频刚需场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 96 星，日增 4，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-21，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Docker 部署",
+      "primary_category": "自媒体与知识库",
+      "columns": [
+        "电商与跨境运营"
+      ],
+      "age_days": 11,
+      "stars_velocity": 4,
+      "streak_days": 6,
+      "fresh_reasons": [
+        "11 天前新建",
+        "今日 +4 Star",
+        "连续上榜 6 天"
+      ]
+    }
+  ]
+}
