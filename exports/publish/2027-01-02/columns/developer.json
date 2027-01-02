@@ -1,0 +1,1281 @@
+{
+  "preset": "developer",
+  "column": "开发者与 Agent 生态",
+  "description": "编程助手、工具协议、测试与本地推理",
+  "date": "2027-01-02",
+  "scan": {
+    "mode": "newstars",
+    "status": "success",
+    "repos_updated": 657,
+    "created_after": "2026-12-26",
+    "min_stars": 90,
+    "warnings": []
+  },
+  "items": [
+    {
+      "full_name": "anomalyco/bleed",
+      "display_name": "anomalyco/bleed",
+      "html_url": "https://github.com/anomalyco/bleed",
+      "description": "A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.",
+      "language": null,
+      "created_at": "2026-12-29T14:47:44Z",
+      "stars_total": 2080,
+      "stars_1d": 1099,
+      "stars_7d": null,
+      "forks": 117,
+      "open_issues": 18,
+      "size": 30047,
+      "homepage": "https://bleed.build",
+      "license_spdx": "MIT",
+      "score_total": 35,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「local-first」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T23:47:22Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「local-first」，匹配本地部署与成本优化",
+        "共 2,080 星，日增 1,099，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「local-first」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 6,
+          "max": 10,
+          "reason": "可核对的组合线索「MCP」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 2,080 星，日增 1,099，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 4,
+      "stars_velocity": 1099,
+      "streak_days": 2,
+      "fresh_reasons": [
+        "4 天前新建",
+        "今日 +1099 Star",
+        "连续上榜 2 天"
+      ]
+    },
+    {
+      "full_name": "zhinea/tinydroid",
+      "display_name": "zhinea/tinydroid",
+      "html_url": "https://github.com/zhinea/tinydroid",
+      "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "language": "Rust",
+      "created_at": "2026-12-28T04:20:34Z",
+      "stars_total": 5331,
+      "stars_1d": 964,
+      "stars_7d": null,
+      "forks": 552,
+      "open_issues": 134,
+      "size": 6113,
+      "homepage": "https://tinydroid.biome.id",
+      "license_spdx": "NOASSERTION",
+      "score_total": 26,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-02T00:00:42Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 今天活跃",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 5,331 星，日增 964，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 5,331 星，日增 964，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-02，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 5,
+      "stars_velocity": 964,
+      "streak_days": 4,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +964 Star",
+        "今日提交",
+        "连续上榜 4 天"
+      ]
+    },
+    {
+      "full_name": "everettjf/pocketnt",
+      "display_name": "everettjf/PocketNT",
+      "html_url": "https://github.com/everettjf/PocketNT",
+      "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
+      "language": "C++",
+      "created_at": "2026-12-26T01:02:34Z",
+      "stars_total": 4295,
+      "stars_1d": 960,
+      "stars_7d": null,
+      "forks": 309,
+      "open_issues": 184,
+      "size": 8130,
+      "homepage": "https://pocketnt.com",
+      "license_spdx": "GPL-3.0",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-31T23:22:09Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 4,295 星，日增 960，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 4,295 星，日增 960，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-31，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 GPL-3.0，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 7,
+      "stars_velocity": 960,
+      "streak_days": 6,
+      "fresh_reasons": [
+        "7 天前新建",
+        "今日 +960 Star",
+        "连续上榜 6 天"
+      ]
+    },
+    {
+      "full_name": "shintokosei/apple-cross-action",
+      "display_name": "ShintoKosei/apple-cross-action",
+      "html_url": "https://github.com/ShintoKosei/apple-cross-action",
+      "description": "Zero-Mac, zero-Xcode 5-OS Apple toolchain (macOS, iOS/iPadOS, watchOS, tvOS, visionOS) across Linux, native Windows, WSL2, Android Termux, HarmonyOS 7 & iOS/iPadOS a-Shell: 13-language cross-compiler, pure-Rust SIMD codesign/UDZO DMG/IPA/PKG packager & TestFlight uploader.",
+      "language": "Python",
+      "created_at": "2026-12-26T19:36:23Z",
+      "stars_total": 346,
+      "stars_1d": 182,
+      "stars_7d": null,
+      "forks": 30,
+      "open_issues": 0,
+      "size": 2121,
+      "homepage": "https://github.com/marketplace/actions/macos-cross-compile-dmg-packager-linux",
+      "license_spdx": "Apache-2.0",
+      "score_total": 7,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "降权 30 分。compiler。许可证 Apache-2.0，商用需核对条款。核对费用或硬件要求「GPU」",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2026-12-31T04:05:20Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 2 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "Python / 脚本。找到 Python 线索，需核对安装步骤"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 346 星，日增 182，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2026-12-31，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 Apache-2.0，商用需核对条款。核对费用或硬件要求「GPU」"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 7,
+      "stars_velocity": 182,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "7 天前新建",
+        "今日 +182 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "anomalyco/switchblade",
+      "display_name": "anomalyco/switchblade",
+      "html_url": "https://github.com/anomalyco/switchblade",
+      "description": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
+      "language": "C",
+      "created_at": "2026-12-28T21:47:40Z",
+      "stars_total": 1402,
+      "stars_1d": 295,
+      "stars_7d": null,
+      "forks": 119,
+      "open_issues": 139,
+      "size": 32132,
+      "homepage": "https://anoma.ly/switchblade/",
+      "license_spdx": "MIT",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-02T00:01:26Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 今天活跃",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 1,402 星，日增 295，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 1,402 星，日增 295，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-02，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 5,
+      "stars_velocity": 295,
+      "streak_days": 3,
+      "fresh_reasons": [
+        "5 天前新建",
+        "今日 +295 Star",
+        "今日提交",
+        "连续上榜 3 天"
+      ]
+    },
+    {
+      "full_name": "981773252/tesla-usb-autoinstall",
+      "display_name": "981773252/tesla-usb-autoinstall",
+      "html_url": "https://github.com/981773252/tesla-usb-autoinstall",
+      "description": "Tesla 离线安装盘制作工具（PlaidBox 改装车机 · 一键自动安装）：旧固件 2026.26.200.11 N-2 扇区方式 + 新固件 2026.26.300.12 LVM 触发方式，Windows/macOS 双击启动、全程离线",
+      "language": "Python",
+      "created_at": "2026-12-31T00:22:31Z",
+      "stars_total": 246,
+      "stars_1d": null,
+      "stars_7d": null,
+      "forks": 65,
+      "open_issues": 19,
+      "size": 15580,
+      "homepage": null,
+      "license_spdx": null,
+      "score_total": 26,
+      "deploy_tier": "C",
+      "deploy_reason": "找到 Python 线索，需核对安装步骤",
+      "one_liner_zh": "Tesla 离线安装盘制作工具（PlaidBox 改装车机 · 一键自动安装）：旧固件 2026.26.200.11 N-2 扇区方式 + 新固件 2026.26.300.12 LVM 触发方式，Windows/macOS 双击启动、全程离线",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T12:54:29Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "Python / 脚本。找到 Python 线索，需核对安装步骤"
+      ],
+      "tracks": [],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 8,
+          "max": 15,
+          "reason": "Python / 脚本。找到 Python 线索，需核对安装步骤"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 0,
+          "max": 10,
+          "reason": "共 246 星，日增 —，周增 —，榜位 —"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 2,
+      "stars_velocity": 123.0,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "2 天前新建"
+      ]
+    },
+    {
+      "full_name": "longwallace22/easeus-todo-backup-home-14",
+      "display_name": "longwallace22/easeus-todo-backup-home-14",
+      "html_url": "https://github.com/longwallace22/easeus-todo-backup-home-14",
+      "description": "Easeus Todo Backup Home 14 is backup software for Windows that creates full, incremental, and differential disk images and restores them when data is lost.",
+      "language": "Rust",
+      "created_at": "2026-12-27T00:43:04Z",
+      "stars_total": 253,
+      "stars_1d": 101,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1273,
+      "homepage": "https://longwallace22.github.io/easeus-todo-backup-home-14/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 38,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T00:27:14Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 253 星，日增 101，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 101,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +101 Star"
+      ]
+    },
+    {
+      "full_name": "parkerjudith1991/clonebox-windows-2",
+      "display_name": "Parkerjudith1991/clonebox-windows-2",
+      "html_url": "https://github.com/Parkerjudith1991/clonebox-windows-2",
+      "description": "Clonebox Windows 2 is sandbox software that runs untrusted programs in an isolated desktop so changes never reach your real system.",
+      "language": "Rust",
+      "created_at": "2026-12-27T00:48:08Z",
+      "stars_total": 269,
+      "stars_1d": 100,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1278,
+      "homepage": "https://parkerjudith1991.github.io/clonebox-windows-2/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 38,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T00:26:56Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 269 星，日增 100，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 100,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +100 Star"
+      ]
+    },
+    {
+      "full_name": "alexandernet8891/titan-ftp-server-enterprise",
+      "display_name": "alexandernet8891/titan-ftp-server-enterprise",
+      "html_url": "https://github.com/alexandernet8891/titan-ftp-server-enterprise",
+      "description": "Titan FTP Server Enterprise is a secure file transfer server that manages user accounts and encrypted FTP sessions on Windows.",
+      "language": "Rust",
+      "created_at": "2026-12-27T00:25:42Z",
+      "stars_total": 260,
+      "stars_1d": 100,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1269,
+      "homepage": "https://alexandernet8891.github.io/titan-ftp-server-enterprise/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 38,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T00:27:00Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 260 星，日增 100，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 100,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +100 Star"
+      ]
+    },
+    {
+      "full_name": "fr4gout/glide",
+      "display_name": "fr4gout/glide",
+      "html_url": "https://github.com/fr4gout/glide",
+      "description": "A mouse cursor for Windows that glides, made of liquid glass, metal, ink or clay. Built with Rust.",
+      "language": "Rust",
+      "created_at": "2026-12-30T15:15:48Z",
+      "stars_total": 324,
+      "stars_1d": 133,
+      "stars_7d": null,
+      "forks": 33,
+      "open_issues": 23,
+      "size": 9586,
+      "homepage": null,
+      "license_spdx": "MIT",
+      "score_total": 29,
+      "deploy_tier": "C",
+      "deploy_reason": "缺少安装依据，暂按脚本处理，未加分",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证 MIT，商用需核对条款。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T19:02:57Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "仓库信息提到「windows」，匹配本地部署与成本优化",
+        "共 324 星，日增 133，周增 —，榜位 —，达到分档条件"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 0,
+          "max": 15,
+          "reason": "Python / 脚本。缺少安装依据，暂按脚本处理，未加分"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 324 星，日增 133，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 3,
+          "max": 5,
+          "reason": "许可证 MIT，商用需核对条款。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Python / 脚本",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 3,
+      "stars_velocity": 133,
+      "streak_days": 1,
+      "fresh_reasons": [
+        "3 天前新建",
+        "今日 +133 Star",
+        "连续上榜 1 天"
+      ]
+    },
+    {
+      "full_name": "tomas-chauhan/xplorer2-pro-5",
+      "display_name": "tomas-chauhan/xplorer2-pro-5",
+      "html_url": "https://github.com/tomas-chauhan/xplorer2-pro-5",
+      "description": "Zabkat's Xplorer2 Pro 5 brings its dual-pane file manager to Windows users, with batch renaming and folder sync for everyday file work.",
+      "language": "Rust",
+      "created_at": "2026-12-27T00:57:19Z",
+      "stars_total": 262,
+      "stars_1d": 99,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1242,
+      "homepage": "https://tomas-chauhan.github.io/xplorer2-pro-5/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 42,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T00:27:24Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 4,
+          "max": 10,
+          "reason": "可核对的组合线索「batch」"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 262 星，日增 99，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 99,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +99 Star"
+      ]
+    },
+    {
+      "full_name": "cachenewcool5712/driverpack-network",
+      "display_name": "cachenewcool5712/driverpack-network",
+      "html_url": "https://github.com/cachenewcool5712/driverpack-network",
+      "description": "Installs and updates network, chipset and audio drivers from offline packs on Windows machines with Driverpack Network.",
+      "language": "Rust",
+      "created_at": "2026-12-27T00:29:28Z",
+      "stars_total": 259,
+      "stars_1d": 97,
+      "stars_7d": null,
+      "forks": 0,
+      "open_issues": 1,
+      "size": 1255,
+      "homepage": "https://cachenewcool5712.github.io/driverpack-network/",
+      "license_spdx": "NOASSERTION",
+      "score_total": 38,
+      "deploy_tier": "B",
+      "deploy_reason": "发现桌面应用说明",
+      "one_liner_zh": "本地部署与成本优化方向，命中「windows」，建议验证「样例任务 → 运行或用量记录」",
+      "target_audience": "本地工具使用者",
+      "input_output": "建议验证「样例任务 → 运行或用量记录」",
+      "caveats": "许可证不明确，商用前需核实。费用与联网要求待核对",
+      "test_material_hint": "用同一条无敏感信息的任务核对两次资源用量",
+      "latest_release_tag": null,
+      "pushed_at": "2027-01-01T00:27:02Z",
+      "latest_release_at": null,
+      "source_summary": "GitHub · 1 天前更新",
+      "reasons": [
+        "Skill / 桌面端。发现桌面应用说明",
+        "仓库信息提到「windows」，匹配本地部署与成本优化"
+      ],
+      "tracks": [
+        "热榜"
+      ],
+      "breakdown": [
+        {
+          "label": "场景需求匹配",
+          "score": 10,
+          "max": 25,
+          "reason": "仓库信息提到「windows」，匹配本地部署与成本优化"
+        },
+        {
+          "label": "成果可验证性",
+          "score": 0,
+          "max": 15,
+          "reason": "未找到明确的成品格式，未检出示例"
+        },
+        {
+          "label": "上手与部署门槛",
+          "score": 12,
+          "max": 15,
+          "reason": "Skill / 桌面端。发现桌面应用说明"
+        },
+        {
+          "label": "热门场景加权",
+          "score": 0,
+          "max": 10,
+          "reason": "未匹配高频场景"
+        },
+        {
+          "label": "工作流复用能力",
+          "score": 0,
+          "max": 10,
+          "reason": "未检出宿主或重复执行线索"
+        },
+        {
+          "label": "热度与增长势头",
+          "score": 8,
+          "max": 10,
+          "reason": "共 259 星，日增 97，周增 —，榜位 —，达到分档条件"
+        },
+        {
+          "label": "维护与版本活跃",
+          "score": 3,
+          "max": 5,
+          "reason": "最近提交 2027-01-01，最新版本 —"
+        },
+        {
+          "label": "关注度与时间差",
+          "score": 5,
+          "max": 5,
+          "reason": "常规 GitHub 公开项目"
+        },
+        {
+          "label": "协议与成本清晰度",
+          "score": 0,
+          "max": 5,
+          "reason": "许可证不明确，商用前需核实。费用与联网要求待核对"
+        }
+      ],
+      "readme_excerpt": "",
+      "status": "new",
+      "deploy_label": "Skill / 桌面端",
+      "primary_category": "本地部署与成本优化",
+      "columns": [
+        "开发者与 Agent 生态"
+      ],
+      "age_days": 6,
+      "stars_velocity": 97,
+      "streak_days": 0,
+      "fresh_reasons": [
+        "6 天前新建",
+        "今日 +97 Star"
+      ]
+    }
+  ]
+}
